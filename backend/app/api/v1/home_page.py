@@ -13,7 +13,7 @@ Admin (require ADMIN or SUPER_ADMIN role):
 All admin writes invalidate the Redis cache for the public payload.
 
 Router-shadowing note: register literal-path routes (``/page``) before any
-``/{id}`` patterns per [[feedback_l30_fastapi_router_shadowing]] — done here
+``/{id}`` patterns — done here
 by putting the public router and admin sub-resources in separate sub-routers
 with distinct prefixes.
 """

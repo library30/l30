@@ -11,7 +11,7 @@ import type React from 'react'
 vi.mock('@/i18n', () => ({
   useTranslation: () => ({
     // Return the fallback (2nd arg) so the test can match human-readable text
-    // rather than dotted i18n keys (memory: feedback_l30_vitest_i18n_no_preload).
+    // rather than dotted i18n keys.
     t: (_key: string, fallback?: string) => fallback ?? _key,
   }),
 }))

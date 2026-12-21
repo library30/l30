@@ -17,14 +17,13 @@ Verification trail for the parent resource guide:
 
   - parent_resource_guide_flags is a new table backing the "Flag as out
     of date" affordance. Status / reason / resolution columns hold
-    lowercase string enums (feedback_l30_enum_case). Cascade-on-delete
+    lowercase string enums. Cascade-on-delete
     from items so a retired resource doesn't leave orphan flag rows in
     the staff queue.
 
 Idempotent: every CREATE TABLE / ADD COLUMN / CREATE INDEX uses
 IF NOT EXISTS because init_db.py at container startup auto-creates
-from SQLAlchemy model metadata BEFORE alembic runs
-(feedback_l30_init_db_vs_alembic_new_table).
+from SQLAlchemy model metadata BEFORE alembic runs.
 """
 from alembic import op
 import sqlalchemy as sa

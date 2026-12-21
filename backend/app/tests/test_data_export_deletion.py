@@ -701,19 +701,7 @@ class TestPrivacyIntegration:
 
 
 class TestRouterRegistration:
-    """Tests that privacy router is properly registered in the app.
-
-    `app/api/v1/privacy.py` doesn't exist any more -- the 2026-07-01 god-file
-    split (see docs/.../project_l30_god_file_audit_wave_2026_07_01) broke it
-    into the app/api/v1/privacy/ package (children, data_export,
-    account_deletion, staff_deletion, consent, data_correction,
-    patron_data_controls submodules combined under one APIRouter in
-    privacy/__init__.py), and registry.py registers everything for a
-    router group inline in one register_all_routers() function rather than
-    per-domain register_*_routers() helpers. These tests used to assert on
-    that literal old source text; they now assert on the actual live
-    routes instead, which is robust to how the registration is implemented.
-    """
+    """Check the mounted privacy routes independently of file layout."""
 
     def test_privacy_router_registered_in_registry(self):
         """The privacy package's router is mounted on the live app."""

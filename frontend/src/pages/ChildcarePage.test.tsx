@@ -687,8 +687,7 @@ describe('ChildcarePage session management', () => {
 
     // Use stable ids to disambiguate from the filter-row controls (which
     // also carry "Branch" / "Start time" / "End time" labels). The form-
-    // label-collision pattern is documented in
-    // feedback_l30_form_label_collision; getByLabelText returns multiple
+    // getByLabelText returns multiple
     // matches when both filter + create-modal are mounted.
     fireEvent.change(document.getElementById('childcare-create-branch')!, {
       target: { value: '1' },
@@ -748,8 +747,8 @@ describe('ChildcarePage session management', () => {
     await waitFor(() => {
       expect(mockCreate).toHaveBeenCalledTimes(1)
     })
-    // Critical guard against the openapi-drift trap (memory:
-    // feedback_l30_openapi_handwritten_drift). Backend uses StrictInputSchema
+    // Critical guard against the openapi-drift trap.
+    // Backend uses StrictInputSchema
     // (extra=forbid); any drift here returns 422. react-query v5 calls
     // mutationFn with (variables, context) so we inspect calls[0][0].
     const payload = mockCreate.mock.calls[0]![0] as Record<string, unknown>

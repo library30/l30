@@ -26,7 +26,7 @@
  *   - Catalog row buttons use <button aria-pressed> for toggle semantics
  *   - Given-today list is a <ul aria-label> with per-row labeled
  *     <select> + <button>; delivery-method labels include the resource
- *     name to avoid label collision (feedback_l30_form_label_collision)
+ *     name to avoid label collision
  *   - Language pills carry visible text + the BCP-47 code, never color
  *     alone
  *   - Print Packet disabled state includes a <span class="sr-only">
@@ -472,7 +472,7 @@ function GivenTodayRow({
 }) {
   const { t } = useTranslation()
   const title = assignment.display_title ?? t('parentOnboarding.handouts.untitled')
-  // Per feedback_l30_form_label_collision: the dropdown label includes the
+  // The dropdown label includes the
   // resource name so two rows on the same page do not share the same
   // accessible name.
   const methodLabel = `${title} ${t('parentOnboarding.handouts.deliveryMethod').toLowerCase()}`

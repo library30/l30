@@ -9,8 +9,7 @@ Covers the new endpoints introduced in feat/session-family-snapshot:
   GET  /api/v1/parent-onboarding/patrons/{patron_id}/consent/family-snapshot
   POST /api/v1/parent-onboarding/patrons/{patron_id}/consent/family-snapshot
 
-Auth: uses ``staff_client`` (dependency-overrides ``get_current_user``;
-see ``feedback_l30_test_auth_token_revocation``).
+Auth: uses ``staff_client`` (dependency-overrides ``get_current_user``).
 """
 from datetime import datetime, timedelta, timezone
 

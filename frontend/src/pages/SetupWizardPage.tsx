@@ -7,6 +7,7 @@ import { useBrandingContext } from '@/contexts/BrandingContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { Navigate } from 'react-router-dom'
 import { fetchApi } from '@/lib/api-client'
+import { confirmFeatures } from '@/lib/setup-features'
 import { parsePlan, type PlanAi, type SetupPlan } from '@/lib/setup-plan'
 import SetupStepName from '@/components/setup/SetupStepName'
 import SetupStepFeatures from '@/components/setup/SetupStepFeatures'
@@ -108,8 +109,9 @@ export async function buildSubmitSequence(
     primary_color: config.primary_color, accent_color: config.accent_color,
     hero_title: config.hero_title || `Welcome to ${config.library_name}`,
     hero_subtitle: config.hero_subtitle, tagline: config.tagline || null }) })
-  await api('/setup/features', { method: 'POST', token, body: JSON.stringify({
+  const saved = await api<Record<string, unknown>>('/setup/features', { method: 'POST', token, body: JSON.stringify({
     preset: config.feature_preset, overrides: config.feature_overrides }) })
+  confirmFeatures(config.feature_preset, config.feature_overrides, saved)
   await api('/setup/ai', { method: 'POST', token, body: JSON.stringify({
     model: aiPrefs.model, temperature: aiPrefs.temperature,
     system_prompt: aiPrefs.system_prompt, guardrails: aiPrefs.guardrails }) })
@@ -226,12 +228,19 @@ function Wizard({ session, initial, onFinish }: {
             <input type="file" accept="application/json,.json" data-testid="plan-import"
               onChange={async (e) => {
                 const f = e.target.files?.[0]; if (!f) return
-                const res = parsePlan(await f.text())
-                if (res.ok) { setConfig(applyPlanToConfig(config, res.plan)); setAiPrefs(res.plan.ai_prefs); setImportError(null) }
-                else setImportError(res.reason)
+                e.target.value = ''
+                try {
+                  const res = parsePlan(await f.text())
+                  if (!res.ok) return setImportError(res.reason)
+                  setConfig(current => applyPlanToConfig(current, res.plan))
+                  setAiPrefs(res.plan.ai_prefs)
+                  setImportError(null)
+                } catch {
+                  setImportError('Could not read the plan file. Please try again.')
+                }
               }} />
           </label>
-          {importError && <p className="text-sm text-status-danger-600">{importError}</p>}
+          {importError && <p role="alert" className="text-sm text-status-danger-600">{importError}</p>}
         </PageContainer>
       )}
       {step === 1 && (

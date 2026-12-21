@@ -13,8 +13,7 @@ Also creates the ``blog_post_co_authors`` M2M (post_id, user_id) so a
 post can attribute additional collaborators.
 
 L30 init_db.py runs SQLAlchemy ``create_all`` at startup, so the M2M
-table may already exist by the time alembic runs (see
-[[feedback_l30_init_db_vs_alembic_new_table]]). The migration uses the
+table may already exist by the time alembic runs. The migration uses the
 sa.inspect()/get_table_names() guard from
 ``notification_digest_queue_001`` to stay idempotent on that path.
 Column-add on an existing table is NOT auto-created by ``create_all``,

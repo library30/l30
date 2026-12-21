@@ -19,7 +19,7 @@ PostgreSQL rewrites the table on this ALTER (acquiring ACCESS EXCLUSIVE briefly)
 At ~138 rows this is sub-second and safe. At larger scale prefer the three-step
 pattern: add nullable column -> backfill in batches -> SET NOT NULL.
 
-Idempotent ALTER pattern (see [[feedback_l30_init_db_vs_alembic_new_table]]):
+Idempotent ALTER pattern:
 L30's init_db.py auto-creates tables from SQLAlchemy models at startup,
 so by the time alembic runs the columns may already exist with their
 defaults. Each statement uses IF NOT EXISTS so re-runs are safe.

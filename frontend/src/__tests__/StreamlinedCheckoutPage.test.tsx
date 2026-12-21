@@ -16,7 +16,7 @@ vi.mock('../api/staff-api/patrons', () => ({
   searchPatrons: vi.fn(),
   getPatronCheckouts: async () => [],
 }))
-vi.mock('../api/staff-api/fines', () => ({ getPatronFineHistory: async () => ({ fines: [] }) }))
+vi.mock('../api/staff-api/fines', () => ({ getPatronFineHistory: async () => { throw new Error('Financial reports disabled') } }))
 vi.mock('../api/staff-api/circulation', () => ({
   staffCheckoutItem: async () => ({ id: 1, item_title: 'Paper Planes', due_date: '2027-01-15T12:00:00Z' }),
 }))
@@ -42,7 +42,7 @@ it('keeps the scanner ready after a miss and announces checkout without audio', 
   const user = userEvent.setup()
   vi.mocked(searchPatrons).mockResolvedValueOnce({ patrons: [], page: 1, per_page: 20, total: 0 })
   vi.mocked(searchPatrons).mockResolvedValueOnce({
-    patrons: [{ id: 17, first_name: 'Kit', last_name: 'Lee' } as import('../api/staff-api/patrons').Patron],
+    patrons: [{ id: 17, first_name: 'Kit', last_name: 'Lee', fines_balance: 2.75 } as import('../api/staff-api/patrons').Patron],
     page: 1, per_page: 20, total: 1,
   })
   render(<StreamlinedCheckoutPage />)
@@ -53,6 +53,7 @@ it('keeps the scanner ready after a miss and announces checkout without audio', 
   expect(card).toHaveValue('')
   await user.keyboard('CARD{Enter}')
   const sound = await screen.findByRole('button', { name: 'Scan sounds' })
+  expect(screen.getAllByText('$2.75')[0]).toBeVisible()
   await user.click(sound)
   expect(sound).toHaveAttribute('aria-pressed', 'false')
   const item = screen.getByRole('textbox')

@@ -368,7 +368,7 @@ class HomeVisitService:
     ) -> tuple[list[HomeVisitStatusHistory], int]:
         # selectinload the changed_by user so the response serializer
         # doesn't hit the MissingGreenlet trap when computing a display
-        # name (memory: feedback_l30_async_property_landmine).
+        # name.
         query = (
             select(HomeVisitStatusHistory)
             .options(selectinload(HomeVisitStatusHistory.changed_by))

@@ -131,7 +131,7 @@ export const GUIDES: GuideMeta[] = [
 ]
 
 /**
- * Earth/Sage palette tokens per category (CLAUDE.md design mandate).
+ * Earth/Sage palette tokens per category.
  * These are full Tailwind class strings so they are picked up by the JIT scanner.
  */
 export const CATEGORY_TILE_CLASSES: Record<GuideCategoryId, string> = {

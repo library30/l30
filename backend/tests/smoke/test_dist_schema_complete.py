@@ -110,6 +110,17 @@ UNDEFERRED_TABLES = {
 }
 assert len(UNDEFERRED_TABLES) == 21
 
+# The dashboard requests these on sign-in. Adding a copy writes a lifecycle event.
+FIRST_CHECKOUT_TABLES = {
+    "item_lifecycle_events",
+    "notifications",
+    "knowledge_content_flags",
+    "system_health_metrics",
+    "system_status_logs",
+    "nudges",
+    "patron_nudge_state",
+}
+
 
 def _build_db_url(conn_kwargs: dict, database: str) -> str:
     """Reassemble a postgresql+asyncpg:// URL for a given database name.
@@ -214,14 +225,15 @@ async def test_undeferred_tables_created(fresh_schema_conn, monkeypatch, capsys)
     model_names, success, created = await _run_init(fresh_schema_conn, monkeypatch)
     log = capsys.readouterr().out
 
+    required = UNDEFERRED_TABLES | FIRST_CHECKOUT_TABLES
     # Must actually be attempted by this run (i.e. deferred_tables.txt no
     # longer skips them) before we can assert they land.
-    assert UNDEFERRED_TABLES <= model_names, (
+    assert required <= model_names, (
         "Expected un-deferred tables missing from generated DDL -- "
-        f"deferred_tables.txt still defers: {UNDEFERRED_TABLES - model_names}"
+        f"deferred_tables.txt still defers: {required - model_names}"
     )
     assert "does not exist" not in log.lower(), log
     assert success
 
-    missing = UNDEFERRED_TABLES - created
+    missing = required - created
     assert not missing, f"Un-deferred tables still missing after init: {missing}"

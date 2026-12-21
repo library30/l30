@@ -353,8 +353,7 @@ async def check_home_visit_conflicts(
 # /access-notes/*, /geocode) MUST stay above /home-visits/{visit_id}
 # declared further down. FastAPI matches routes in declaration order;
 # /{visit_id} would otherwise swallow "day-plan" and 422 on int coercion.
-# This is the exact trap documented in feedback_l30_fastapi_literal_before_param_route
-# and the existing /home-visits/my route already follows this pattern.
+# Register this route first, as we do for /home-visits/my.
 # ----------------------------------------------------------------------------
 
 async def require_home_visit_day_plan_enabled(

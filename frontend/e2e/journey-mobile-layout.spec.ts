@@ -7,10 +7,7 @@ import { test, expect, type Page } from '@playwright/test'
 /**
  * Mobile Layout Integrity Regression
  *
- * Guards the class of mobile-responsive fixes made in the
- * `claude/mobile-responsive-pages-V477L` branch. Instead of pixel-perfect
- * screenshot diffs (high maintenance, brittle), it asserts a small set of
- * layout invariants at each mobile viewport for each main patron page:
+ * Check each main patron page at each mobile viewport.
  *
  *  1. No horizontal page scroll -- `documentElement.scrollWidth` must fit
  *     within the viewport (plus a 1px tolerance for sub-pixel rounding).

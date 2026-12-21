@@ -71,7 +71,7 @@ class LibraryAgent(Base):
         JSONB
     )  # {"start": "09:00", "end": "17:00", "timezone": "America/Toronto"}
 
-    # Minor / age gating (see CLAUDE.md). When block_for_minors is true the tool
+    # Minor / age gating. When block_for_minors is true the tool
     # implicitly requires auth so the user's age can be evaluated.
     block_for_minors = Column(Boolean, default=False, server_default=text("false"), nullable=False)
     requires_parental_consent = Column(Boolean, default=False, server_default=text("false"), nullable=False)

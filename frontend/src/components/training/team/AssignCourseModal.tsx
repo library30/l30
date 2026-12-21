@@ -8,7 +8,7 @@
  * Wraps the staff portal's `<Modal>` (which already handles ESC dismissal,
  * focus trap, focus restore on close, body scroll lock). We layer:
  *   - Initial focus on the course `<select>` when the modal opens.
- *   - Plain-language labels ("Assign training", "Required") per CLAUDE.md
+ *   - Plain-language labels ("Assign training", "Required")
  *     accessibility guidance — never "Create enrollment record".
  *   - A `role="alert"` region above the form for submit failures so AT
  *     users get the error announced without polling.

@@ -76,6 +76,7 @@ from .ebook_checkout_log import EbookCheckoutLog
 from .ebook_curation import EbookFeatured, EbookCollection, EbookCollectionItem, CollectionStatus
 from .weeding import WeedingCandidate, WeedingRule
 from .lifecycle import ItemLifecycleEvent
+from .nudge import Nudge, PatronNudgeState
 from .program import Program, ProgramRegistration, LibraryProgramType, ProgramAudience, ProgramStatus, ProgramRegistrationStatus
 from .multi_branch import Branch, BranchType, BranchStatus
 from .outreach import (
@@ -733,7 +734,7 @@ from .parent_onboarding import (
     # Resource guide verification trail
     # (feat/parent-resources-verification-trail). Registered here so
     # parent_resource_guide_items.verified_by_id FK target is in metadata
-    # and create_all picks it up in tests (feedback_l30_models_init_fk_target_missing).
+    # and create_all picks it up in tests.
     ParentResourceGuideFlag,
     ResourceGuideFlagStatus, ResourceGuideFlagReason, ResourceGuideFlagResolution,
 )
@@ -1494,6 +1495,7 @@ __all__ = [
     'ILLRequestStatus', 'ILLRequestType', 'PartnerLibraryStatus',
     'ShippingMethod', 'ILLCostCategory',
     # System Status Monitoring
+    'Nudge', 'PatronNudgeState',
     'SystemStatusLog', 'SystemHealthMetrics', 'SystemStatus', 'IssueComponent',
     'StaffNotificationType', 'PaperBackupType', 'StaffStatusNotification',
     'PaperBackupProcedure', 'OfflineModeSession', 'AutoSaveEntry',
@@ -1573,7 +1575,7 @@ from .impact import OutcomeIndicator, TheoryOfChangeClaim  # noqa: F401
 
 # Patron consent records (family-snapshot pane, future expansion).
 # Imported here so ``Base.metadata.create_all`` in test bootstrap sees
-# the table -- see ``feedback_l30_models_init_fk_target_missing``.
+# the table when resolving foreign keys.
 from .patron_consent import PatronConsent  # noqa: F401
 
 # Patron waiting-list signups (invite-only /register flow).

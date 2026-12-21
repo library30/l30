@@ -4,8 +4,8 @@
 
 Why a SQL-string assertion (not a live insert): L30's test conftest
 shares a singleton async engine + per-function event loops, which makes
-DB-backed service tests fragile (see feedback_l30_conftest_singleton_
-engine_loop_trap). We don't need a live DB to verify the ORDER BY
+DB-backed tests fragile.
+We don't need a live DB to verify the ORDER BY
 clause -- we can capture the SQL the service compiles and assert on it.
 
 The bug we're guarding: previously the service ordered by

@@ -19,8 +19,7 @@ async def _reset_test_engine_pool():
 
     L30 async tests share a process-wide engine pool while each pytest-asyncio
     test gets a fresh event loop; without disposal, the second test in the
-    same session fails with 'Event loop is closed' (see
-    feedback_l30_async_pytest_one_at_a_time).
+    same session fails with 'Event loop is closed'.
     """
     yield
     import tests.conftest as tc

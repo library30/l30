@@ -10,7 +10,7 @@ sends it, and deletes the rows.
 
 L30 init_db.py auto-creates tables from SQLAlchemy models at backend startup,
 so this migration is idempotent: it skips the create when the table already
-exists (see [[feedback_l30_init_db_vs_alembic_new_table]]). It is still
+exists. It is still
 required so deploys whose init_db ran against an older model set converge.
 
 Revision ID: notification_digest_queue_001

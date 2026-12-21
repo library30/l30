@@ -27,7 +27,7 @@ Plus:
 
 Idempotent: every step uses ``IF [NOT] EXISTS`` because L30's
 ``init_db.py`` may have already created the tables from the SQLAlchemy
-models by the time alembic runs. See ``feedback_l30_init_db_vs_alembic_new_table``.
+models by the time alembic runs.
 
 ALTER TYPE ... ADD VALUE: on PG 16 (L30 prod) this runs fine inside a
 transaction, but the IF NOT EXISTS guards make it safe to re-run on

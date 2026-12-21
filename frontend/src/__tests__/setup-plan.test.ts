@@ -27,3 +27,17 @@ describe('setup-plan', () => {
     expect(parsePlan('not json').ok).toBe(false)
   })
 })
+
+it.each([
+  ['features.preset', { features: { preset: 'constructor', overrides: {} } }],
+  ['features.overrides', { features: { ...sample.features, overrides: [] } }],
+  ['features.overrides.fake', { features: { ...sample.features, overrides: { fake: true } } }],
+  ['features.overrides.events_enabled', { features: { ...sample.features, overrides: { events_enabled: 'false' } } }],
+  ['branding.library_name', { branding: { ...sample.branding, library_name: [] } }],
+  ['ai_prefs', { ai_prefs: null }],
+  ['ils.options', { ils: { ...sample.ils, options: {} } }],
+] as const)('rejects invalid %s before applying the plan', (field, patch) => {
+  expect(parsePlan(JSON.stringify({ ...sample, ...patch }))).toMatchObject({
+    ok: false, reason: expect.stringContaining(field),
+  })
+})

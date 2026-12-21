@@ -938,8 +938,7 @@ def init_scheduler() -> None:
     # Course-authoring empty-stub sweep (Wave 1 / W1-B). Daily at 02:00 UTC.
     # Deletes lessons that have been empty (title='' + empty body) for >24h,
     # emailing the course creator first. Defers if the daily email cap can't
-    # cover the notifications -- see lesson_sweep_service for the rationale
-    # (feedback_l30_email_safeguard_cap_masks_failure).
+    # cover the notifications -- see lesson_sweep_service for the rationale.
     _add_job_to_unified(
         sweep_empty_lessons_job,
         CronTrigger(hour=2, minute=0),

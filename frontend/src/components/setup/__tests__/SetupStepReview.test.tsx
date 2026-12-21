@@ -53,6 +53,7 @@ describe('SetupStepReview launch button', () => {
     await userEvent.click(screen.getByRole('button', { name: /save and open staff dashboard/i }))
 
     await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveFocus()
       expect(screen.getByText(/boom/i)).toBeInTheDocument()
     })
     expect(screen.getByRole('button', { name: /save and open staff dashboard/i })).not.toBeDisabled()

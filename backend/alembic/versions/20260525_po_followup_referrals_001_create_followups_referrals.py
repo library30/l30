@@ -17,7 +17,7 @@ exist) to first-class linked records. Adds three tables:
 
 Idempotency: every CREATE TABLE uses IF NOT EXISTS because init_db.py at
 container startup auto-creates from SQLAlchemy model metadata BEFORE
-alembic runs (see feedback_l30_init_db_vs_alembic_new_table). The CHECK
+alembic runs. The CHECK
 constraint on parent_onboarding_referrals is added in a separate ALTER
 that is also idempotent (catalog probe before add).
 """

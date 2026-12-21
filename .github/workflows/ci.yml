@@ -8,6 +8,18 @@ on:
   workflow_dispatch:
 
 jobs:
+  public-source:
+    name: Public source and migration guidance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash scripts/tests/test-public-source.sh
+      - run: ./scripts/check-root-artifacts.sh
+      - run: python backend/scripts/check_alembic_idempotent.py
+
   backend-lint:
     name: Backend lint (ruff)
     runs-on: ubuntu-latest
@@ -26,6 +38,10 @@ jobs:
     name: Backend smoke tests
     runs-on: ubuntu-latest
     services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
       postgres:
         image: pgvector/pgvector:pg16
         env:
@@ -79,6 +95,17 @@ jobs:
         # Several modules default to hardcoded /app paths (uploads, branding,
         # cover cache); the runner user can't create them at request time.
         run: sudo mkdir -p /app/uploads && sudo chown -R "$USER" /app
+      - name: Check wizard defaults and persisted feature choices
+        working-directory: backend
+        env:
+          REDIS_URL: redis://localhost:6379/0
+          DATABASE_URL: postgresql+asyncpg://l30:l30@localhost:5432/l30_test
+          SECRET_KEY: test-secret-key-ci-only
+          PII_ENCRYPTION_ENABLED: 'false'
+        run: |
+          python -m scripts.export_setup_presets --check
+          python -m pytest app/tests/test_setup_features.py -q
+          python -m pytest --noconftest -o addopts='' tests/scripts/test_check_alembic_idempotent.py -q
       - name: Run smoke suite
         working-directory: backend
         env:

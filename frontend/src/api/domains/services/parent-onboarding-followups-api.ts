@@ -8,7 +8,7 @@
  * Kept separate from `parent-onboarding-api.ts` because the latter ships
  * a hand-written contract that has drifted from the backend (fields like
  * `coordinator_id`, `session_type`, `outcomes` are FE-only fictions).
- * Per memory `feedback_l30_openapi_handwritten_drift`, the long-term fix
+ * The long-term fix
  * is openapi-typescript codegen; until that lands, this PR's new surface
  * lives in its own file so any drift here is auditable in isolation.
  *

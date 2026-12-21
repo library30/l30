@@ -12,7 +12,7 @@ upcoming sweep emails (W1-B) know whom to notify and the import endpoint
 Historical courses (12 rows at time of writing) stay NULL — no backfill
 is possible without provenance data.
 
-Idempotent ALTER pattern (see [[feedback_l30_init_db_vs_alembic_new_table]]):
+Idempotent ALTER pattern:
 L30's init_db.py auto-creates tables from SQLAlchemy models at startup,
 so by the time alembic runs the column may already exist with the inline
 FK. Each statement uses IF NOT EXISTS so re-runs are safe.

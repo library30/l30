@@ -6,8 +6,8 @@
  * Interactive day-plan map (Leaflet + OpenStreetMap raster tiles).
  *
  * Loaded behind a React.lazy() boundary so neither Leaflet nor its CSS
- * land in the route-level entry chunk. See feedback_l30_perf_entry_chunk_audit
- * and feedback_l30_vite_central_chunk_inlining for why this matters: the
+ * land in the route-level entry chunk.
+ * Keep the import lazy because the
  * staff bundle is already large and we don't want a passive route to add
  * ~140kB gzipped to first-paint.
  *

@@ -211,8 +211,7 @@ async def import_course(
       * sort_order is client-supplied at every level — import order is
         meaningful.
       * Response uses selectinload across Course→Module→Lesson→QuizQuestion
-        so async Pydantic serialization doesn't trip MissingGreenlet
-        (per feedback_l30_async_property_landmine).
+        so async Pydantic serialization doesn't trip MissingGreenlet.
     """
     # 1) Duplicate-title pre-check (mirrors clone_course above).
     #    Live courses only — soft-deleted titles don't collide.

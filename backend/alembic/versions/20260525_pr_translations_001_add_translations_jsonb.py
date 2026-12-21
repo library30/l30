@@ -21,8 +21,7 @@ Why JSONB and not a sibling table:
 
 Idempotency: this migration uses ``ADD COLUMN IF NOT EXISTS`` because
 ``init_db.py`` at backend startup auto-creates new columns from the
-SQLAlchemy model metadata before alembic runs
-(see feedback_l30_init_db_vs_alembic_new_table).
+SQLAlchemy model metadata before alembic runs.
 
 The ``languages`` ARRAY(String) column already exists in the prod
 schema as of 2026-05-25 (verified empty: 0 rows in

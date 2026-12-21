@@ -10,7 +10,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { loadLanguage } from '@/i18n/translations'
 
 // Mock the typed API client so the component never hits the network.
-// Per memory feedback_l30_openapi_handwritten_drift, the new section uses
+// This section uses
 // its own client (parent-onboarding-followups-api.ts) -- mock that, not
 // the older legacy client.
 const listFollowupsMock = vi.fn()
@@ -39,7 +39,7 @@ vi.mock(
 )
 
 // Real i18n in English. Pre-load matches the L30 vitest convention -- the
-// setup file does NOT preload locales (see feedback_l30_vitest_i18n_no_preload).
+// setup file does NOT preload locales.
 vi.mock('@/i18n', async () => {
   const actual = await vi.importActual<typeof import('@/i18n')>('@/i18n')
   return {

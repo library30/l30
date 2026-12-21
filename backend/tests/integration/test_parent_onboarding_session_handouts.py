@@ -11,7 +11,7 @@ Covers the endpoints introduced in feat/session-catalog-handout:
   POST   /api/v1/parent-onboarding/sessions/{id}/handouts/print-packet  (501)
 
 Auth: uses the existing ``staff_client`` fixture which dependency-overrides
-``get_current_user`` (per feedback_l30_test_auth_token_revocation -- real
+``get_current_user`` (real
 login flows 401 in tests because Redis is absent).
 """
 from datetime import datetime, timedelta, timezone

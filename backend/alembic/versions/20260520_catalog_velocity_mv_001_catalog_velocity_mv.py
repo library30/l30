@@ -17,8 +17,7 @@ unique index on ``catalog_item_id`` created below.
 Each metric is computed via a scalar subquery (no cross-join
 multiplicity) so adding more metrics later is mechanical. Counts
 use ``checkouts.checked_out_at`` (the canonical L30 column) and
-``item_copies.condition`` lowercase string values (see
-``feedback_l30_enum_case``).
+``item_copies.condition`` lowercase string values.
 
 Idempotent: ``CREATE MATERIALIZED VIEW IF NOT EXISTS`` + guarded
 unique index. Safe to run after init_db.

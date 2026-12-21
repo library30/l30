@@ -56,7 +56,7 @@ def assert_enum_case():
         print("\nFix: enum VALUES must be lowercase.")
         print("  BAD:  ACTIVE = \"ACTIVE\"")
         print("  GOOD: ACTIVE = \"active\"")
-        print("\nSee CLAUDE.md 'Enum Rules' section.")
+        print("After editing the enum, rerun python scripts/assert_enum_case.py from backend/.")
         sys.exit(1)
 
     print("\u2705 Enum case assertion passed")

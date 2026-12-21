@@ -10,9 +10,8 @@ endpoints and patron_lifecycle_jobs.
 
 These tests cover the allowlist directly (the loop logic in update_me) rather
 than driving the FastAPI request layer. The host-run SQLite test DB hits a
-readonly-mode permission trap during this fixture's seed commit (see
-feedback_l30_conftest_singleton_engine_loop_trap and parallel-fixture issues
-documented in CLAUDE.md), so a clean unit-level guard test is the most
+readonly-mode permission trap during this fixture's seed commit,
+so a focused check of the allowlist is the most
 reliable evidence the mass-assignment fix is in place. The behavior under
 test is purely the allowlist filter -- no DB or HTTP layer needed.
 """

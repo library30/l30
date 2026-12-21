@@ -91,7 +91,7 @@ async def create_reading_list_request(
     await db.commit()
 
     # Reload with reading_list eagerly populated so serialization doesn't
-    # lazy-load on the async session (see feedback_l30_async_property_landmine).
+    # lazy-load on the async session.
     result = await db.execute(
         select(ReadingListRequest)
         .options(selectinload(ReadingListRequest.reading_list))

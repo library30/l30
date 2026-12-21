@@ -7,7 +7,6 @@ They MUST be included BEFORE app.api.v1.events.router in registry.py so the
 literal `/events/series/{series_id}` path takes precedence over the
 `/events/{event_id:int}` route (otherwise the int-coercion attempt on a
 string series id 422s before FastAPI reaches the series route).
-See: feedback_l30_fastapi_literal_before_param_route.
 """
 from app.core.logging import get_logger
 from datetime import datetime, timezone

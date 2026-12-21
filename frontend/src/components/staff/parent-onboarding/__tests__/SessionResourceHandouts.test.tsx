@@ -10,7 +10,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { loadLanguage } from '@/i18n/translations'
 
 // Mock the typed API client so the component never hits the network.
-// Per memory feedback_l30_openapi_handwritten_drift, the new section uses
+// This section uses
 // its own client (parent-onboarding-session-handouts-api.ts) -- mock that.
 const listResourceHandoutsMock = vi.fn()
 const listSessionHandoutsMock = vi.fn()
@@ -29,7 +29,7 @@ vi.mock(
   }),
 )
 
-// Real i18n in English. Per memory feedback_l30_vitest_i18n_no_preload the
+// Load English translations here because the
 // vitest setup does NOT preload locales, so the test pre-loads en.
 vi.mock('@/i18n', async () => {
   const actual = await vi.importActual<typeof import('@/i18n')>('@/i18n')
@@ -295,7 +295,7 @@ describe('SessionResourceHandouts -- print packet', () => {
 
 
 // ---------------------------------------------------------------------------
-// Delivery-method labelling (a11y -- per feedback_l30_form_label_collision)
+// Accessible labels for delivery methods
 // ---------------------------------------------------------------------------
 
 describe('SessionResourceHandouts -- a11y', () => {

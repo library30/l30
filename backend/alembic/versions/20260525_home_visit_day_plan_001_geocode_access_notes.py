@@ -29,7 +29,7 @@ Adds infrastructure for the staff "Today's route" view at
 
 down_revision = ``patron_category_001`` (chosen from 8 current heads as the
 most recent main commit on 2026-05-25). A follow-up mergepoint will unify
-this back into the rest of the branch graph; see ``feedback_l30_alembic_multi_head_deploy``.
+this back into the rest of the branch graph.
 """
 from typing import Sequence, Union
 

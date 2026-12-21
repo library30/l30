@@ -2,8 +2,10 @@
  * SPDX-FileCopyrightText: 2026 Luminary Nerds
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
-import { useState, useMemo } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Search, Calendar, BookOpen, Wifi, Users, Rocket } from 'lucide-react'
+import { SETUP_SWITCHES, activeFeaturesFor } from '@/lib/setup-features'
+import FeatureOverrides from './FeatureOverrides'
 import PageContainer from '@/components/layout/PageContainer'
 
 interface SetupConfig {
@@ -32,54 +34,25 @@ interface Props {
   onSubmit: () => Promise<void>
 }
 
-const ALL_FEATURE_KEYS = [
-  'events_enabled', 'meeting_rooms_enabled', 'printing_enabled', 'sip2_rfid_enabled',
-  'reading_programs_enabled', 'book_clubs_enabled', 'storytime_enabled', 'learning_platform_enabled',
-  'digital_access_enabled', 'free_ebooks_enabled', 'ai_tools_enabled', 'streaming_enabled',
-  'makerspace_enabled', 'genealogy_enabled', 'legal_services_enabled',
-  'volunteers_enabled', 'home_delivery_enabled',
-  'staff_scheduling_enabled', 'training_modules_enabled', 'collection_management_enabled', 'board_features_enabled',
-]
-
-const ALWAYS_ON = [
-  'email_notifications_enabled', 'notifications_enabled', 'processing_queue_enabled', 'patron_portal_enabled',
-]
-
-const PRESETS: Record<string, string[]> = {
-  barebones: ['events_enabled', ...ALWAYS_ON],
-  small_library: [
-    'events_enabled', 'meeting_rooms_enabled', 'reading_programs_enabled', 'book_clubs_enabled',
-    'digital_access_enabled', 'free_ebooks_enabled', 'makerspace_enabled', 'genealogy_enabled',
-    'legal_services_enabled', 'volunteers_enabled', 'learning_platform_enabled', 'storytime_enabled',
-    'collection_management_enabled', 'home_delivery_enabled', 'staff_scheduling_enabled',
-    'training_modules_enabled', 'board_features_enabled', 'printing_enabled',
-    'outreach_enabled', 'literacy_programs_enabled', 'compliance_enabled', ...ALWAYS_ON,
-  ],
-  full: [
-    ...ALL_FEATURE_KEYS,
-    'outreach_enabled', 'literacy_programs_enabled', 'compliance_enabled', ...ALWAYS_ON,
-  ],
-}
-
 const QUICK_LINKS = [
   { icon: Search, label: 'Search Catalog' },
-  { icon: Calendar, label: 'Events' },
-  { icon: BookOpen, label: 'Digital Resources' },
+  { icon: Calendar, key: 'events_enabled', label: 'Events' },
+  { icon: BookOpen, key: 'digital_access_enabled', label: 'Digital Resources' },
   { icon: Wifi, label: 'WiFi & Tech' },
-  { icon: Users, label: 'Programs' },
+  { icon: Users, key: 'reading_programs_enabled', label: 'Programs' },
 ]
 
 export default function SetupStepReview({ config, onBack, onSubmit }: Props): React.ReactElement {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const enabledCount = useMemo(() => {
-    const base: Record<string, boolean> = {}
-    const presetKeys = (PRESETS[config.feature_preset] ?? PRESETS.small_library) as string[]
-    for (const key of presetKeys) base[key] = true
-    const merged = { ...base, ...config.feature_overrides }
-    return ALL_FEATURE_KEYS.filter((k) => merged[k]).length
-  }, [config.feature_preset, config.feature_overrides])
+  const alert = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (error) alert.current?.focus()
+  }, [error, submitting])
+
+  const active = activeFeaturesFor(config.feature_preset, config.feature_overrides)
+  const enabledCount = SETUP_SWITCHES.filter(({ key }) => active[key]).length
 
   const handleLaunch = async () => {
     setSubmitting(true)
@@ -137,7 +110,7 @@ export default function SetupStepReview({ config, onBack, onSubmit }: Props): Re
 
         {/* Quick links */}
         <div className="px-4 py-4 bg-lsc-white dark:bg-earth-800 flex flex-wrap gap-3 justify-center">
-          {QUICK_LINKS.map((link) => (
+          {QUICK_LINKS.filter(link => !link.key || active[link.key]).map((link) => (
             <div
               key={link.label}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-earth-50 dark:bg-earth-700 text-xs text-lsc-dark/70 dark:text-lsc-cream/70"
@@ -188,16 +161,17 @@ export default function SetupStepReview({ config, onBack, onSubmit }: Props): Re
           <div className="flex justify-between">
             <dt className="text-sm text-earth-600 dark:text-earth-400">Features</dt>
             <dd className="text-sm font-medium text-lsc-dark dark:text-lsc-cream">
-              {enabledCount} of {ALL_FEATURE_KEYS.length} enabled
+              {enabledCount} of {SETUP_SWITCHES.length} enabled
             </dd>
           </div>
         </dl>
+        <FeatureOverrides overrides={config.feature_overrides} />
       </div>
 
       {/* Error */}
       {error && (
         <div className="p-4 bg-status-danger-50 dark:bg-status-danger-900/20 border border-status-danger-200 dark:border-status-danger-800 rounded-xl mb-6">
-          <p role="alert" className="text-status-danger-700 dark:text-status-danger-400 text-sm">{error}</p>
+          <p role="alert" ref={alert} tabIndex={-1} className="text-status-danger-700 dark:text-status-danger-400 text-sm">{error}</p>
         </div>
       )}
 

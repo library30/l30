@@ -9,7 +9,7 @@ so existing rows are unaffected.
 
 L30 init_db.py auto-creates tables from SQLAlchemy models at backend
 startup, so the upgrade uses ADD COLUMN IF NOT EXISTS to stay idempotent
-across rebuilds (see [[feedback_l30_init_db_vs_alembic_new_table]]).
+across rebuilds.
 """
 from typing import Sequence, Union
 

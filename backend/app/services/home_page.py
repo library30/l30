@@ -127,7 +127,7 @@ async def _resolve_hero(db: AsyncSession) -> Optional[HeroPickRead]:
             (HomeHeroPick.active_to.is_(None)) | (HomeHeroPick.active_to >= now)
         )
         .order_by(HomeHeroPick.active_from.desc())
-        .options(selectinload(HomeHeroPick.item))  # [[feedback_l30_async_property_landmine]]
+        .options(selectinload(HomeHeroPick.item))  # Avoid lazy loading during serialization.
         .limit(1)
     )
     res = await db.execute(stmt)
@@ -197,7 +197,7 @@ async def _resolve_shelf_items(
         if not subject:
             return []
         # catalog_items.subjects is String(500) with mixed comma/semicolon
-        # delimiters per [[feedback_l30_catalog_subjects_delimiters]]; v1
+        # delimiters. The first version
         # ships a substring match. A future migration can split into rows.
         stmt = (
             base.where(CatalogItem.subjects.ilike(f"%{subject}%"))

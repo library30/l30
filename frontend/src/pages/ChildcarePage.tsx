@@ -136,8 +136,7 @@ export default function ChildcarePage() {
   // Each filter is a single string in the URL ?status=... &branch_id=...
   // &from_date=... &to_date=... -- matches the established L30 catalog
   // sidebar pattern (single-select-string per facet; multi-select would
-  // need a sidebar-wide refactor, out of scope for this PR; see memory
-  // `feedback_l30_sidebar_filters_single_select`).
+  // need a sidebar-wide refactor, out of scope for this PR).
   //
   // Defaults: status = `available`, from_date = today. Branch and to_date
   // start unset ("all branches", no upper bound).

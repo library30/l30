@@ -24,7 +24,7 @@ from app.services.home_page import resolve_home_page
 
 class TestHomeShelfQueryKind:
     def test_values_are_lowercase(self):
-        # Per [[feedback_l30_enum_case]] L30 enum values must be lowercase.
+        # Store enum values in lowercase.
         for k in HomeShelfQueryKind:
             assert k.value == k.value.lower()
             assert "_" in k.value or k.value.islower()
@@ -100,8 +100,8 @@ async def test_resolve_home_page_empty_db(db):
 async def test_resolve_home_page_full_happy_path(db):
     """End-to-end happy path covering hero window + several query_kinds.
 
-    Bundled into one test on purpose: per
-    [[feedback_l30_async_pytest_one_at_a_time]] the second async-PG test in a
+    Keep these checks together because
+    the second async PostgreSQL test in a
     session can blow up with "Event loop is closed"; a single rich test
     exercises more behavior with less fixture churn.
     """

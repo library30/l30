@@ -30,7 +30,7 @@ vi.mock('@/api/parent-onboarding-api', async () => {
   }
 })
 
-// Real i18n in English -- see feedback_l30_vitest_i18n_no_preload.
+// Load English translations for these tests.
 vi.mock('@/i18n', async () => {
   const actual = await vi.importActual<typeof import('@/i18n')>('@/i18n')
   return {

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from mako.template import Template
 
 # Make scripts/ importable
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
@@ -154,16 +155,13 @@ class TestFindViolations:
         )
         assert find_violations(f) == []
 
-    def test_idempotent_rename_pattern_passes(self, tmp_path):
-        """The raw-SQL DROP-IF-EXISTS + ALTER RENAME pattern is not flagged."""
+    def test_raw_sql_rename_is_outside_checker_scope(self, tmp_path):
+        """The checker only flags direct calls to Alembic operations."""
         f = _write_migration(
             tmp_path,
-            name="20990101_idempotent_rename.py",
+            name="20990101_raw_rename.py",
             revision="new_unallowlisted_rename_002",
-            body=(
-                "    op.execute('DROP TABLE IF EXISTS \"widgets\"')\n"
-                "    op.execute('ALTER TABLE \"old_widgets\" RENAME TO \"widgets\"')"
-            ),
+            body="    op.execute('ALTER TABLE old_widgets RENAME TO widgets')",
         )
         assert find_violations(f) == []
 
@@ -223,3 +221,35 @@ class TestMainExitCode:
     def test_exits_two_on_missing_dir(self, tmp_path, capsys):
         rc = main(["--versions-dir", str(tmp_path / "does-not-exist")])
         assert rc == 2
+
+def test_revision_template_points_to_public_guidance():
+    template = Template(filename=str(BACKEND_DIR / "alembic" / "script.py.mako"))
+    revision = template.render(
+        message="Rename widgets",
+        up_revision="widgets_002",
+        down_revision="widgets_001",
+        comma=str,
+        create_date="2099-01-01",
+        branch_labels=None,
+        depends_on=None,
+        imports="",
+        upgrades="",
+        downgrades="",
+    )
+    assert "backend/scripts/check_alembic_idempotent.py" in revision
+    assert "DROP TABLE" not in revision.upper()
+    assert "[[" not in revision
+
+
+def test_rename_diagnostic_calls_for_review(tmp_path, capsys):
+    _write_migration(
+        tmp_path,
+        name="20990101_rename.py",
+        revision="widgets_002",
+        body='    op.rename_table("old_widgets", "widgets")',
+    )
+    assert main(["--versions-dir", str(tmp_path)]) == 1
+    output = capsys.readouterr().out
+    assert "backend/scripts/check_alembic_idempotent.py" in output
+    assert "DROP TABLE" not in output.upper()
+    assert "review" in output.lower()

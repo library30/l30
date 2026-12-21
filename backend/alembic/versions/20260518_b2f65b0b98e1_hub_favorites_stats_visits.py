@@ -15,8 +15,7 @@ Creates two user-scoped tables for the hub infrastructure wave:
 
 L30 init_db.py auto-creates tables from SQLAlchemy models at backend
 startup, so we wrap CREATE TABLE in IF NOT EXISTS to stay idempotent
-across rebuilds (see backend/scripts/check_alembic_idempotent.py and
-[[feedback_l30_init_db_vs_alembic_new_table]]).
+across rebuilds (see backend/scripts/check_alembic_idempotent.py).
 """
 from typing import Sequence, Union
 

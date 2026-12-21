@@ -261,8 +261,7 @@ export function useCatalogSearch() {
    *
    * Exposed so the SavedSearchesPanel "Run" button can replay state without a
    * page navigation; also used by the `?saved=<id>` mount-time hydrate below.
-   * Single-select filter shape is preserved (see
-   * [[feedback_l30_sidebar_filters_single_select]]) — extra array values get
+   * Preserve single-select filters. Extra array values get
    * dropped on the floor rather than crashing the sidebar.
    */
   const applySavedSearch = useCallback((saved: SavedSearch) => {

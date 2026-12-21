@@ -6,8 +6,6 @@ Create Date: 2026-05-20 17:00:00.000000+00:00
 
 Collapses the 8 heads accumulated during the 2026-05-20 PR sweep into a
 single lineage so subsequent migrations have one unambiguous parent.
-
-See [[feedback_l30_alembic_multi_head_deploy]].
 """
 from typing import Sequence, Union
 

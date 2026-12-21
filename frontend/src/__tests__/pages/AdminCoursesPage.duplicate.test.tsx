@@ -15,8 +15,6 @@
  *   - no row action at all, or
  *   - fire-and-forget clone without a title prompt.
  *
- * See `feedback_l30_kill_or_build_437_438_overruled` for the "plan obsolete
- * because the feature already exists" pattern.
  */
 import React from "react"
 import { render, screen, fireEvent, waitFor } from "@testing-library/react"

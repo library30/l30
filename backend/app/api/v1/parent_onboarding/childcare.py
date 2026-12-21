@@ -163,8 +163,7 @@ async def get_childcare_roster(
         raise HTTPException(status_code=403, detail="Staff only")
 
     # selectinload patron AND the three staff-audit relationships so
-    # Pydantic serialization doesn't trip MissingGreenlet
-    # (memory: feedback_l30_async_property_landmine).
+    # Pydantic serialization doesn't trip MissingGreenlet.
     result = await db.execute(
         select(ChildcareRegistration)
         .where(ChildcareRegistration.session_id == session_id)
@@ -223,8 +222,7 @@ async def get_childcare_roster(
             counts.cancelled += 1
 
     # PII access audit: one batched row per roster read covering every
-    # parent whose record appeared (memory feedback_l30_pii_access_log_dual_flow:
-    # the middleware-batched path is the right shape for a multi-record read).
+    # parent whose record appeared. Use the middleware batch for this read.
     # The minor-child fields are listed under fields_accessed so a compliance
     # query can find "who looked at child PII when".
     if patron_ids:

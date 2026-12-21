@@ -178,6 +178,17 @@ class UserResponse(BaseModel):
     current_holds: int = 0
     fines_balance: MoneyDecimal = Decimal("0.00")
 
+    @field_validator("email", mode="before")
+    @classmethod
+    def hide_internal_email(cls, value):
+        # Walk-in cards and anonymized loans have no contact address.
+        if isinstance(value, str) and (
+            value == "anonymized-patron@system.local"
+            or (value.startswith("walkin+") and value.endswith("@no-email.local"))
+        ):
+            return None
+        return value
+
     class Config:
         from_attributes = True
 

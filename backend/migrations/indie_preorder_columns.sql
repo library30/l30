@@ -1,7 +1,6 @@
 -- Migration: Add preorder columns to indie_ebooks table
 -- Feature: Indie Ebook Preorder System
 -- Date: 2026-03-17
--- Branch: claude/add-preorder-images-marc-VFM7e
 --
 -- Adds columns for preorder functionality: flag, release date, and catalog item link.
 

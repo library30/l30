@@ -839,8 +839,7 @@ async def cancel_connection_group_meeting(
 
     Email send failures do NOT 500 the route. The response carries
     ``email_partial=True`` when at least one send dropped (Resend error,
-    daily-cap hit, or per-row exception). See
-    feedback_l30_email_safeguard_cap_masks_failure for the why.
+    daily-cap hit, or per-row exception).
     """
     group = await _get_group_or_404(db, group_id)
     if not group.is_active:

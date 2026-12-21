@@ -10,8 +10,7 @@ checks) that a mocked session would not validate.
 
 Run via per-test process isolation (the conftest singleton-engine /
 function-loop trap mass-fails a plain suite run after test 1 — that is
-a harness artifact, not a regression). See
-``feedback_l30_conftest_singleton_engine_loop_trap``.
+a harness artifact, not a regression).
 """
 import uuid
 

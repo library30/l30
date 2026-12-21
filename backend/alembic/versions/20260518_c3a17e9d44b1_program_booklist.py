@@ -13,8 +13,7 @@ Adds curated booklist support to reading programs:
   gating the booklist UI/API surface. Default OFF.
 
 Wrap CREATE/ALTER in IF NOT EXISTS / IF EXISTS NOT to stay idempotent
-across init_db model-create + alembic upgrade. See
-[[feedback_l30_init_db_vs_alembic_new_table]].
+across init_db model-create + alembic upgrade.
 """
 from typing import Sequence, Union
 

@@ -29,8 +29,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    # New patron-contact-page columns. IF NOT EXISTS guards keep us idempotent
-    # if prod was hand-advanced (per feedback_l30_alembic_multi_head_deploy).
+    # Skip any contact form columns an operator already added manually.
     op.execute(
         "ALTER TABLE support_tickets "
         "ADD COLUMN IF NOT EXISTS subject_line VARCHAR(255)"

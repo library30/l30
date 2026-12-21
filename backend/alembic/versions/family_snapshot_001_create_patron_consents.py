@@ -12,8 +12,7 @@ consent per ``(patron_id, consent_type)``; revoking sets ``revoked_at``
 and a fresh grant creates a new row.
 
 Idempotency: ``init_db.py`` auto-creates from SQLAlchemy model metadata
-at container startup BEFORE alembic runs (see
-``feedback_l30_init_db_vs_alembic_new_table``). All DDL uses
+at container startup BEFORE alembic runs. All DDL uses
 ``IF NOT EXISTS`` so this stays safe.
 """
 from alembic import op

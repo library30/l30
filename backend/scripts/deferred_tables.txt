@@ -387,7 +387,7 @@ internet_policy_acceptances
 introduction_announcements
 inventory_audits
 ## item_copies  # un-deferred 2026-07-05: checkout_service.create_checkout() queries item_copies unconditionally on every checkout (copy-count availability check, checkout_service.py:566) -- not a deferred/unused feature, missing table 500s every checkout on a fresh install (Task 9, dist-smoke)
-item_lifecycle_events
+## item_lifecycle_events  # Required when staff add a physical copy.
 ## job_alert_thresholds  # needed by scheduler alerting
 joint_grant_opportunities
 journey_alerts
@@ -398,7 +398,7 @@ joy_jar_entries
 kit_checkouts
 kit_contents
 know_your_rights_guides
-knowledge_content_flags
+## knowledge_content_flags  # Required when the staff dashboard loads.
 knowledge_entries
 knowledge_versions
 kpi_alerts
@@ -547,7 +547,7 @@ note_templates
 notification_metrics
 ## notification_preferences  # un-deferred 2026-07-05: staff GET/PUT /staff/patrons/{id}/settings queries this table unconditionally, no try/except -- core patron account flow (Task 4b static sweep)
 ## notification_queue  # un-deferred 2026-07-05: scheduler: notification_queue_job crash-loops without it (Task 4, dist-install-characterization.md §4/§5)
-notifications
+## notifications  # Required when the staff dashboard loads.
 offline_mode_sessions
 offline_modes
 onboarding_analytics_events
@@ -888,9 +888,9 @@ swapper_reliability_scores
 system_access
 system_access_provisioning
 system_health
-system_health_metrics
+## system_health_metrics  # Required when the staff dashboard loads.
 system_security_checks
-system_status_logs
+## system_status_logs  # Required when the staff dashboard loads.
 take_home_reading_bundles
 task_batch_suggestions
 teacher_training_modules

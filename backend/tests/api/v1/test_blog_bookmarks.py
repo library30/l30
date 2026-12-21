@@ -96,8 +96,7 @@ async def draft_post(test_db: AsyncSession) -> BlogPost:
 @pytest.fixture
 async def patron_client(test_db: AsyncSession, patron: User) -> AsyncClient:
     # Override the canonical source -- the alias re-export will not be picked
-    # up by dependency_overrides. See [[feedback_l30_authcontext_global_mock_override]]
-    # and conftest pattern in test_hub_favorites.py.
+    # up by dependency_overrides. See the fixture in test_hub_favorites.py.
     from app.api.v1.auth.helpers import get_current_user
     from app.core.database import get_db
     from app.main import app

@@ -19,7 +19,7 @@ constraint at the SQL layer.
 
 Idempotency: ``CREATE TABLE IF NOT EXISTS`` is used throughout because
 init_db.py at container startup auto-creates tables from SQLAlchemy model
-metadata BEFORE alembic runs (see feedback_l30_init_db_vs_alembic_new_table).
+metadata BEFORE alembic runs.
 The CHECK constraint adds via a catalog probe so re-runs are safe.
 """
 from alembic import op
