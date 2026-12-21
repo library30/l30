@@ -29,6 +29,8 @@ const plan = {
 
 it.each([
   ['features.overrides.typo', { features: { ...plan.features, overrides: { typo: true } } }],
+  ['branding.contact_email', { branding: { ...plan.branding, contact_email: 'desk..team@cedar.example' } }],
+  ['branding.contact_email', { branding: { ...plan.branding, contact_email: 'a'.repeat(300) + '@cedar.example' } }],
   ['branding.phone', { branding: { ...plan.branding, phone: '1'.repeat(21) } }],
   ['branding.address_line1', { branding: { ...plan.branding, address_line1: 'x'.repeat(101) } }],
 ] as const)('preserves the current form when %s is invalid', async (field, patch) => {

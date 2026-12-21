@@ -4,6 +4,7 @@
  */
 import { useState, useEffect, useCallback } from 'react'
 import { BookOpen, User, AlertCircle } from 'lucide-react'
+import { isSetupEmail } from '@/lib/setup-plan'
 import PageContainer from '@/components/layout/PageContainer'
 
 interface SetupConfig {
@@ -42,10 +43,6 @@ function deriveShortName(name: string): string {
     .join('')
 }
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-}
-
 export default function SetupStepName({ config, onChange, onNext, embedded, hideAdminAccount }: Props): React.ReactElement {
   const [shortNameManual, setShortNameManual] = useState(Boolean(config.library_short_name))
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -72,12 +69,12 @@ export default function SetupStepName({ config, onChange, onNext, embedded, hide
     else if (config.library_name.length > 255) errs.library_name = 'Use at most 255 characters'
     if (config.library_short_name.toUpperCase().length > 20) errs.library_short_name = 'Use at most 20 characters'
     if (!config.contact_email.trim()) errs.contact_email = 'Contact email is required'
-    else if (!isValidEmail(config.contact_email)) errs.contact_email = 'Enter a valid email address'
+    else if (!isSetupEmail(config.contact_email)) errs.contact_email = 'Enter a valid email address'
     if (hideAdminAccount) return errs
     if (!config.admin_first_name.trim()) errs.admin_first_name = 'First name is required'
     if (!config.admin_last_name.trim()) errs.admin_last_name = 'Last name is required'
     if (!config.admin_email.trim()) errs.admin_email = 'Admin email is required'
-    else if (!isValidEmail(config.admin_email)) errs.admin_email = 'Enter a valid email address'
+    else if (!isSetupEmail(config.admin_email)) errs.admin_email = 'Enter a valid email address'
     if (!config.admin_password) errs.admin_password = 'Password is required'
     else if (config.admin_password.length < 8) errs.admin_password = 'Password must be at least 8 characters'
     if (!confirmPassword) errs.confirmPassword = 'Please confirm your password'

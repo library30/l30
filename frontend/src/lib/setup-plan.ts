@@ -1,3 +1,4 @@
+import { validateEmail } from '@/utils/authValidation'
 import { presets } from './setup-presets.json'
 
 export const PLAN_VERSION = 1
@@ -35,6 +36,10 @@ function invalid(field: string): ParseResult {
   return { ok: false, reason: `Check the plan field ${field}. Its value is missing or invalid.` }
 }
 
+export function isSetupEmail(value: string): boolean {
+  return value.length <= 254 && validateEmail(value).isValid
+}
+
 // Mirror LibraryInfoCreate and BrandingCreate before changing any form fields.
 const limits: Partial<Record<keyof PlanBranding, number>> = {
   library_name: 255, library_short_name: 20, address_line1: 100,
@@ -54,6 +59,9 @@ export function parsePlan(text: string): ParseResult {
   for (const field of ['library_name', 'library_short_name', 'contact_email', 'phone', 'address_line1',
     'address_line2', 'primary_color', 'accent_color', 'hero_title', 'hero_subtitle', 'tagline'] as const) {
     const value = branding[field]
+    if (field === 'contact_email' && typeof value === 'string' && value && !isSetupEmail(value)) {
+      return invalid('branding.contact_email')
+    }
     const limit = limits[field]
     if (limit && typeof value === 'string' && Array.from(value).length > limit) {
       return { ok: false, reason: `Shorten branding.${field} to ${limit} characters or fewer.` }
