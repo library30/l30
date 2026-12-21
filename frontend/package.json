@@ -51,7 +51,7 @@
     "knip:rebaseline": "node scripts/knip-delta.mjs --rebaseline"
   },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.2.11",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-select": "^2.3.2",
     "@sentry/browser": "^10.39.0",
