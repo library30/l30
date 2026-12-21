@@ -1347,8 +1347,7 @@ async def send_recovery_email_verification(
 # uniqueness convention is enforced project-wide
 # (feedback_resend_tag_name_uniqueness). Callers ALWAYS log
 # "EMAIL_SEND <tag> user=X club=Y" BEFORE invoking these because the
-# daily-cap safeguard silently drops sends and still returns truthy
-# (feedback_l30_email_safeguard_cap_masks_failure).
+# daily-cap safeguard silently drops sends and still returns truthy.
 
 
 def _book_club_url(club_id: int) -> str:
@@ -1446,8 +1445,7 @@ async def send_waitlist_archived_notice_email(user, club) -> bool:
 # groups. Each has its own Resend tag name — Resend 422s on duplicates
 # (feedback_resend_tag_name_uniqueness). Send ONE per patron; cap-safeguard
 # may drop sends mid-batch, so callers ALWAYS log
-# "EMAIL_SEND <tag> user=X group=Y" BEFORE invoking these
-# (feedback_l30_email_safeguard_cap_masks_failure).
+# "EMAIL_SEND <tag> user=X group=Y" BEFORE invoking these.
 
 
 def _connection_group_url(group_id: int) -> str:

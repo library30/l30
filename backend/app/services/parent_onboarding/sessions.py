@@ -218,8 +218,8 @@ class FollowupService:
         db: AsyncSession, session_id: int,
     ) -> tuple[list[ParentOnboardingFollowup], int]:
         # selectinload the assignee so response composition doesn't trigger
-        # MissingGreenlet on .assignee.first_name access (see
-        # feedback_l30_async_property_landmine). The N here is bounded by
+        # MissingGreenlet on .assignee.first_name access.
+        # The query size is bounded by
         # follow-ups-per-session (low cardinality), so eager-loading is cheap.
         query = (
             select(ParentOnboardingFollowup)

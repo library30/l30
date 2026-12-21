@@ -12,7 +12,7 @@
  *   - Interactive (`onSkillClick` provided): real `<button type="button">`
  *     chips. Used wherever a chip should navigate / filter.
  *
- * Accessibility (CLAUDE.md + nd-first):
+ * Accessibility requirements:
  *   - `<ul>/<li>` semantics; we deliberately do NOT add `role="list"` because
  *     Safari/VoiceOver drops the implicit role on flex containers in some
  *     versions, but the explicit role can also strip the implicit semantics

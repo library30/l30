@@ -9,7 +9,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 // Mock `@/i18n` BEFORE importing the component so its `useTranslation`
 // call resolves to a no-op identity function. The real I18nContext throws
 // outside an `<I18nProvider>` and the project's vitest setup does not
-// preload one (memory: feedback_l30_test_build_env).
+// preload one.
 vi.mock('@/i18n', () => ({
   useTranslation: () => ({ t: (k: string) => k }),
 }))

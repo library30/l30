@@ -140,7 +140,7 @@ async def test_status_filter_query_param(staff_client, school, two_pending_reque
 async def test_literal_route_not_shadowed_by_param_route(staff_client, two_pending_requests):
     """Regression: the literal /library-visits/requests route must not be
     shadowed by the per-school /library-visits/requests/{school_id} route from
-    school_reading_partnerships.py (see feedback_l30_fastapi_router_shadowing).
+    school_reading_partnerships.py.
     """
     resp = await staff_client.get(
         "/api/v1/school-partnerships/library-visits/requests"

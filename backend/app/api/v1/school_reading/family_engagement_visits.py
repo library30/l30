@@ -81,7 +81,7 @@ async def create_library_visit_request(
     await db.commit()
 
     # Reload with school relationship eagerly populated so serialization doesn't
-    # trigger a lazy load on the async session (see feedback_l30_async_property_landmine).
+    # trigger a lazy load on the async session.
     result = await db.execute(
         select(LibraryVisitRequest)
         .options(selectinload(LibraryVisitRequest.school))

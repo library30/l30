@@ -10,7 +10,7 @@ Asserts:
   - patron-facing /learning/courses keeps the old CourseListItem shape
     (no enrollment counts leaked to learners)
 
-Uses the dependency-override pattern from feedback_l30_test_auth_token_revocation:
+Use a dependency override for authentication:
 override `get_current_user` directly so the route's `require_staff` dep
 sees an authenticated staff user without going through the token cache.
 """

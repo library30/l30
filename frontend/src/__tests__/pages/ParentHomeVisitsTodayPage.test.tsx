@@ -103,7 +103,7 @@ function renderPage() {
 }
 
 beforeAll(async () => {
-  // Per feedback_l30_vitest_i18n_no_preload, English keys aren't loaded by
+  // English translations aren't loaded by
   // default in the test harness; this surface asserts translated text.
   await loadLanguage('en')
 })

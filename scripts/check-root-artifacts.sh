@@ -3,40 +3,54 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -euo pipefail
 
-ROOT_DIR="$(git rev-parse --show-toplevel)"
-cd "$ROOT_DIR"
+# Read the Git index so a local check and CI inspect the same snapshot.
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+exec python3 - <<'PY'
+import os
+import re
+import subprocess
+import sys
 
-WHITELIST_FILE=".root-artifact-whitelist"
-ROOT_PATTERN='(SUMMARY|VERIFICATION|ANALYSIS|REPORT|DELIVERABLE|CHECKLIST)'
-HANDOFF_PATTERN='(^|/)(\.claude/|CLAUDE\.md$|.*(IMPLEMENTATION_SUMMARY|ARCHITECTURE_DIAGRAM|CONSOLIDATION_CHANGES|START_HERE)\.(md|txt)$|setup-claude-skills\.sh$)'
+def git(*args):
+    return subprocess.check_output(["git", *args])
 
-mapfile -t matches < <(find . -maxdepth 1 -type f \
-  | sed 's|^\./||' \
-  | rg -i "$ROOT_PATTERN" || true)
-
-unexpected=()
-for file in "${matches[@]}"; do
-  [[ -z "$file" ]] && continue
-  if [[ ! -f "$WHITELIST_FILE" ]] || ! rg -qx --fixed-strings "$file" "$WHITELIST_FILE"; then
-    unexpected+=("$file")
-  fi
-done
-
-mapfile -t handoffs < <(
-  git ls-files \
-    | while IFS= read -r file; do
-        [[ -e "$file" ]] && printf '%s\n' "$file"
-      done \
-    | rg -i "$HANDOFF_PATTERN" || true
+paths = {os.fsdecode(p) for p in git("ls-files", "-z").split(b"\0") if p}
+allow = ".root-artifact-whitelist"
+allowed = set(git("show", ":" + allow).decode().splitlines()) if allow in paths else set()
+root = re.compile(r"SUMMARY|VERIFICATION|ANALYSIS|REPORT|DELIVERABLE|CHECKLIST", re.I)
+handoff = re.compile(
+    r"(^|/)(\.claude/|CLAUDE\.md$|.*(IMPLEMENTATION_SUMMARY|ARCHITECTURE_DIAGRAM|"
+    r"CONSOLIDATION_CHANGES|START_HERE)\.(md|txt)$|setup-claude-skills\.sh$)", re.I,
 )
-unexpected+=("${handoffs[@]}")
+failed = False
+for path in sorted(paths):
+    if handoff.search(path) or ("/" not in path and root.search(path) and path not in allowed):
+        print(f"{path}: internal handoff or report")
+        failed = True
 
-if ((${#unexpected[@]} > 0)); then
-  echo "Repository handoff or artifact files detected:"
-  printf ' - %s\n' "${unexpected[@]}"
-  echo
-  echo "Keep durable docs under docs/. Do not commit agent configuration, task handoffs, or generated status reports."
-  exit 1
-fi
-
-echo "Repository artifact hygiene: clean."
+# Report only the location. Source lines can contain unrelated private data.
+rules = r"(feedback|project|reference|user)_l30_[[:alnum:]_]+|claude(\.md|/| memo|(-code-review)?\.yml)|docs/superpowers/"
+scan = subprocess.run(
+    ["git", "grep", "--cached", "-I", "-i", "-n", "-z", "-E", "-e", rules, "--"],
+    stdout=subprocess.PIPE,
+)
+if scan.returncode not in (0, 1):
+    sys.exit("Source scan failed. Check git grep and the repository index.")
+# Exempt only the patterns that keep private files out of the distribution.
+for record in scan.stdout.split(b"\n"):
+    if not record:
+        continue
+    path, number, content = record.decode(errors="replace").split("\0", 2)
+    if path == "scripts/check-root-artifacts.sh" and content.startswith(("rules = ", "    r\"", "    if path ", "        \"")):
+        continue
+    if path in {".gitignore", ".dockerignore"} and content.strip() in {
+        ".claude/worktrees/", ".claude/", "CLAUDE.md", "docs/superpowers/",
+    }:
+        continue
+    print(f"{path}:{number}: replace the private reference with a public explanation")
+    failed = True
+if failed:
+    sys.exit(1)
+print("Repository artifact hygiene: clean.")
+PY

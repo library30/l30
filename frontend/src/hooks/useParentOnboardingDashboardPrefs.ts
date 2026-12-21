@@ -12,7 +12,7 @@
  * the design explicitly rules out.
  *
  * Storage shape is validated on read; malformed values fall back to defaults
- * silently (see [[feedback_l30_localstorage_stale_shape]]).
+ * silently.
  */
 import { useCallback, useState } from 'react'
 

@@ -128,9 +128,7 @@ class Course(Base, TimestampMixin):
     )
     last_reviewed_by = relationship("User", foreign_keys=[last_reviewed_by_id])
 
-    # Wave 5: course ↔ skill association objects.
-    # `cascade="all, delete-orphan"` is OK per CLAUDE.md — `CourseSkill` rows
-    # have no independent meaning without their parent course.
+    # CourseSkill rows belong to the course and can be deleted with it.
     course_skills = relationship(
         "CourseSkill",
         back_populates="course",

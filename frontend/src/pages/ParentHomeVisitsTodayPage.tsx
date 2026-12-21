@@ -10,7 +10,7 @@
  * staff visitor's stops with:
  *
  *   - An interactive Leaflet+OpenStreetMap map (lazy-loaded so the
- *     entry chunk doesn't bloat -- see feedback_l30_perf_entry_chunk_audit).
+ *     entry chunk doesn't bloat).
  *   - A static-map fallback (no JS map, just an inline-tiled OSM image)
  *     for print, slow connections, prefers-reduced-motion.
  *   - Per-stop access notes (steps, dog, primary language, parking).
@@ -21,7 +21,7 @@
  * Accessibility:
  *   - sr-only ordered list summarizes every stop independent of the map.
  *     The map is enhancement, not the only path.
- *   - Default mode meets WCAG AA per feedback_l30_essentials_not_accessible_layer.
+ *   - Aim for WCAG AA in the default view.
  *   - prefers-reduced-motion users land in static mode by default.
  *   - Each badge has icon + text (never color-only).
  */

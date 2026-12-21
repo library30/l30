@@ -20,7 +20,7 @@ Covers the new endpoints introduced in feat/session-followup-referrals:
 Plus the reminder task in parent_onboarding_followup_reminder_tasks.py.
 
 Auth: uses the existing `staff_client` fixture which dependency-overrides
-`get_current_user` (see feedback_l30_test_auth_token_revocation -- real
+`get_current_user` (real
 login flows 401 in tests because Redis is absent).
 """
 from datetime import date, datetime, timedelta, timezone
@@ -463,7 +463,7 @@ class TestReminderTask:
     async def test_session_detail_with_followups_no_missing_greenlet(
         self, staff_client, test_db, test_session, test_staff, test_agency,
     ):
-        """feedback_l30_async_property_landmine: response composition that
+        """Response composition that
         reads .assignee.first_name and .partner_agency.name must NOT 500
         with MissingGreenlet when the parent rows are eager-loaded.
         """

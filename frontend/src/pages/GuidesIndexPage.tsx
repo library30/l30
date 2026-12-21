@@ -45,7 +45,7 @@ const ICON_MAP: Record<GuideIconName, LucideIcon> = {
   ShieldAlert,
 }
 
-// Exponential ease-out from CLAUDE.md design mandate.
+// Use the same ease-out curve as the guide pages.
 const EASE_OUT_EXPO = '[transition-timing-function:cubic-bezier(0.16,1,0.3,1)]'
 
 function GuideCard({ guide }: { guide: GuideMeta }): React.ReactElement {

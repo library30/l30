@@ -179,11 +179,7 @@ async def test_import_always_lands_in_draft_even_when_target_published(
 
 
 async def test_import_response_no_missinggreenlet(admin_client, test_admin):
-    """Nested response must use selectinload or async serialization explodes.
-
-    Per feedback_l30_async_property_landmine: ORM relationship in Pydantic
-    serialization 500s with MissingGreenlet; needs selectinload.
-    """
+    """Load relationships before serialization to avoid MissingGreenlet."""
     payload = {
         "course": {
             "title": "Selectinload check",

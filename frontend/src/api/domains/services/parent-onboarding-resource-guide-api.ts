@@ -38,7 +38,7 @@ export interface ResourceGuideItem {
   /** Library-curated per-language copy. Map keyed by ISO 639-1 code. */
   translations?: Record<string, ResourceGuideItemTranslation>;
   // Verification trail fields. NOTE: handwritten TS clients drift silently
-  // from OpenAPI schema (feedback_l30_openapi_handwritten_drift); when
+  // from OpenAPI schema; when
   // codegen is enabled for this surface, regenerate to refresh these.
   last_verified_at?: string | null;
   verified_by_id?: number | null;

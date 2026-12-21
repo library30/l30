@@ -7,7 +7,7 @@ without conflict.
 Registration note: this router MUST be included BEFORE
 school_reading_partnerships.router in registry.py, because that router has
 a GET /library-visits/requests/{school_id} route which would otherwise
-shadow our literal GET /library-visits/requests (see feedback_l30_fastapi_router_shadowing).
+shadow our literal GET /library-visits/requests.
 """
 
 from app.core.logging import get_logger

@@ -12,8 +12,7 @@ Why a separate module (not ``_shared.py``):
   imported by every sub-router. Putting model + email imports there
   thickens the import graph for routes that don't notify.
 
-Recipient resolution (see CLAUDE memo
-``feedback_l30_navconfig_patron_only``-style ``role`` thinking):
+Recipient selection follows staff roles.
 - An admin-level FLOOR (LIBRARY_ADMIN / ADMIN / SUPER_ADMIN / DIRECTOR) is
   always notified. Among line STAFF, only those whose ``staff_role`` is in
   ``_CHILDRENS_STAFF_ROLES`` are notified -- so front-desk / circ / pages /

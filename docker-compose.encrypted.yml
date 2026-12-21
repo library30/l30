@@ -14,7 +14,7 @@
 #   docker compose -f docker-compose.prod.yml -f docker-compose.encrypted.yml up -d
 #
 # Volume `name:` values match the base file exactly so host nginx and the
-# CLAUDE.md container/volume contracts are preserved. Only the storage
+# Container names and volumes stay the same. Only the storage
 # location changes.
 #
 # This overlay does NOT re-point the `./backups:/backups` bind mount in the

@@ -4,8 +4,7 @@ Integration tests for book club mutation role gates.
 Before the fix, POST /book-clubs/ only required an authenticated user, so any
 PATRON could create a book club via direct API call. This pins the staff-only
 gate in place and verifies the higher-privilege roles (super_admin, director)
-are not accidentally excluded — a known L30 gotcha
-(feedback_l30_staff_catalog_uncataloged_superadmin_blind_spot).
+are not accidentally excluded.
 """
 
 import uuid
@@ -79,8 +78,7 @@ async def test_staff_can_create_book_club(client, test_db, bc_payload):
 
 @pytest.mark.integration
 async def test_super_admin_can_create_book_club(client, test_db, bc_payload):
-    """Regression: higher-privilege roles must not be locked out (see
-    feedback_l30_staff_catalog_uncataloged_superadmin_blind_spot)."""
+    """Regression: higher-privilege roles must not be locked out."""
     from app.api.v1.auth import get_current_user
     from app.main import app
 

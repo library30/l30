@@ -260,7 +260,7 @@ const CANCEL_REASONS: Array<{ value: string; labelKey: string; fallback: string 
 
 // Inline action buttons (Confirm / Mark complete / Reschedule / Cancel).
 // Hides actions that are invalid for the current status; never disables --
-// per memory feedback_l30_nav_config_pattern: hide, don't disable.
+// Hide unavailable navigation links.
 export function HomeVisitActions({
   visit,
   onMutationDone,

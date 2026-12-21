@@ -8,7 +8,6 @@ import { render, screen, userEvent, within } from '../utils/test-utils'
 
 // Per-file override of the global AuthContext mock from setup.ts.
 // Without this, the StaffRoutes-style role-gated route would redirect.
-// (memory: feedback_l30_authcontext_global_mock_override)
 const mockUser = {
   id: 1,
   first_name: 'Test',

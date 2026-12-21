@@ -8,8 +8,8 @@
  * Kept separate from `parent-onboarding-api.ts` for the same reason as
  * `parent-onboarding-followups-api.ts`: that file's hand-written contract
  * has drifted from the backend (fields like `resources_provided`,
- * `coordinator_id`, `session_type` exist only on the FE side -- per
- * feedback_l30_openapi_handwritten_drift). The long-term fix is openapi-
+ * `coordinator_id`, `session_type` exist only on the FE side).
+ * The long-term fix is openapi-
  * typescript codegen; until then, new surface lives in isolation so any
  * drift here is auditable in one file.
  *

@@ -68,7 +68,7 @@ def flag_on():
 
     Two patch sites because the route guard and the scan task import the
     service from different module paths -- so a single patch leaves one
-    branch unmocked. (See L30 [[feedback_l30_grep_callers_before_path_a_vs_b]].)
+    branch unmocked.
     """
     from app.services.organization_features_service import OrganizationFeaturesService
     with patch.object(

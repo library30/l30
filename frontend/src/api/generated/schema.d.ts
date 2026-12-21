@@ -32007,8 +32007,7 @@ export interface paths {
          *       * sort_order is client-supplied at every level — import order is
          *         meaningful.
          *       * Response uses selectinload across Course→Module→Lesson→QuizQuestion
-         *         so async Pydantic serialization doesn't trip MissingGreenlet
-         *         (per feedback_l30_async_property_landmine).
+         *         so async Pydantic serialization doesn't trip MissingGreenlet.
          */
         post: operations["import_course_api_v1_learning_admin_courses_import_post"];
         delete?: never;
@@ -32340,8 +32339,7 @@ export interface paths {
          *     content body empty) get swept nightly after 24h by
          *     ``app.services.lesson_sweep_service`` -- the sweep emails the course's
          *     ``created_by_id`` admin first (when not NULL) and defers entirely if
-         *     the daily email cap can't cover the notification batch (per
-         *     ``feedback_l30_email_safeguard_cap_masks_failure``).
+         *     the daily email cap can't cover the notification batch.
          */
         post: operations["create_stub_lesson_api_v1_learning_admin_modules__module_id__lessons_stub_post"];
         delete?: never;
@@ -42265,8 +42263,7 @@ export interface paths {
          *
          *     Email send failures do NOT 500 the route. The response carries
          *     ``email_partial=True`` when at least one send dropped (Resend error,
-         *     daily-cap hit, or per-row exception). See
-         *     feedback_l30_email_safeguard_cap_masks_failure for the why.
+         *     daily-cap hit, or per-row exception).
          */
         post: operations["cancel_connection_group_meeting_api_v1_parent_onboarding_connection_groups__group_id__meetings__meeting_id__cancel_post"];
         delete?: never;

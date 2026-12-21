@@ -130,8 +130,7 @@ def register_all_routers(app: FastAPI, *, debug: bool = False) -> None:
     app.include_router(catalog_recommendations.router, prefix="/api/v1")
     # Discover router uses literal-only routes today; no /{id} sibling
     # mounted at the same prefix, so router shadowing is N/A. If a paired
-    # admin router lands later, mount this one BEFORE it (see
-    # feedback_l30_fastapi_router_shadowing).
+    # admin router lands later, mount this one BEFORE it.
     app.include_router(discover.router, prefix="/api/v1")
     app.include_router(staff_curated_recs.router, prefix="/api/v1")
     app.include_router(staff_circulation_policy.router, prefix="/api/v1")
@@ -210,7 +209,7 @@ def register_all_routers(app: FastAPI, *, debug: bool = False) -> None:
     # --- Home page (data-driven hero + shelves; public + admin) ---
     home_page_routes = _lazy_import("app.api.v1.home_page")
     # Public router first so literal `/page` registers before any `/{id}` could
-    # shadow it per [[feedback_l30_fastapi_router_shadowing]].
+    # shadow it.
     app.include_router(home_page_routes.router, prefix="/api/v1")
     app.include_router(home_page_routes.admin_router, prefix="/api/v1")
 
@@ -235,8 +234,7 @@ def register_all_routers(app: FastAPI, *, debug: bool = False) -> None:
     # events.router. All three mount at /api/v1/events; the literal paths
     # /series/{series_id}, /feed.ics and /feed.rss would otherwise be shadowed
     # by events.router's /{event_id} (no int convertor, so it matches any
-    # segment and FastAPI 422s on int coercion). See memory
-    # feedback_l30_fastapi_literal_before_param_route.
+    # segment and FastAPI 422s on int coercion).
     event_series = _lazy_import("app.api.v1.event_series")
     app.include_router(
         event_series.router, prefix="/api/v1", dependencies=[Depends(require_events_enabled)]
@@ -854,7 +852,6 @@ def register_all_routers(app: FastAPI, *, debug: bool = False) -> None:
     # bulk_router (prefix /staff/patrons/messages) must mount BEFORE
     # staff_patron_operations.router (prefix /staff/patrons) so that
     # /staff/patrons/messages/bulk is not shadowed by /staff/patrons/{patron_id}.
-    # See feedback_l30_fastapi_router_shadowing.
     app.include_router(staff_patron_messages.bulk_router, prefix="/api/v1")
     app.include_router(staff_patron_operations.router, prefix="/api/v1")
     app.include_router(staff_patron_messages.router, prefix="/api/v1")
@@ -938,8 +935,7 @@ def register_all_routers(app: FastAPI, *, debug: bool = False) -> None:
     # --- Reading programs ---
     # NOTE: staff_library_visits MUST be included before school_reading.
     # The latter registers GET /library-visits/requests/{school_id} which would
-    # otherwise shadow our literal GET /library-visits/requests
-    # (see feedback_l30_fastapi_router_shadowing).
+    # otherwise shadow our literal GET /library-visits/requests.
     staff_library_visits = _lazy_import("app.api.v1.staff_library_visits")
     app.include_router(staff_library_visits.router, prefix="/api/v1", dependencies=_read_deps)
     school_reading = _lazy_import("app.api.v1.school_reading")

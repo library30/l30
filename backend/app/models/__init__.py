@@ -733,7 +733,7 @@ from .parent_onboarding import (
     # Resource guide verification trail
     # (feat/parent-resources-verification-trail). Registered here so
     # parent_resource_guide_items.verified_by_id FK target is in metadata
-    # and create_all picks it up in tests (feedback_l30_models_init_fk_target_missing).
+    # and create_all picks it up in tests.
     ParentResourceGuideFlag,
     ResourceGuideFlagStatus, ResourceGuideFlagReason, ResourceGuideFlagResolution,
 )
@@ -1573,7 +1573,7 @@ from .impact import OutcomeIndicator, TheoryOfChangeClaim  # noqa: F401
 
 # Patron consent records (family-snapshot pane, future expansion).
 # Imported here so ``Base.metadata.create_all`` in test bootstrap sees
-# the table -- see ``feedback_l30_models_init_fk_target_missing``.
+# the table when resolving foreign keys.
 from .patron_consent import PatronConsent  # noqa: F401
 
 # Patron waiting-list signups (invite-only /register flow).

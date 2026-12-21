@@ -7,8 +7,7 @@ staff onboarding records via direct API call even though the
 StaffOnboardingPage UI hides the form from those roles. The backend is
 now tightened to the same set the UI exposes: admin/director/super_admin.
 
-Higher-privilege roles (super_admin) must keep working — see
-feedback_l30_staff_catalog_uncataloged_superadmin_blind_spot.
+Higher-privilege roles (super_admin) must keep working.
 """
 
 import uuid

@@ -47,8 +47,7 @@ export type ChildcareRegistrationStatus =
 // render `undefined` on every card -- the prod page worked only because
 // the childcare_sessions table was empty. Field names + units MUST stay
 // aligned with `ChildcareSessionResponse` since the backend uses
-// `extra="forbid"` on input schemas (memory:
-// `feedback_l30_openapi_handwritten_drift`).
+// `extra="forbid"` on input schemas.
 export interface ChildcareSession {
   id: number;
   branch_id: number;
@@ -137,8 +136,7 @@ export interface ChildcareRosterResponse {
 
 // Request payload mirrors backend `ChildcareSessionCreate`
 // (StrictInputSchema, extra="forbid"). DO NOT add fields here that the
-// backend schema does not accept -- doing so will 422 every submission
-// (memory: `feedback_l30_openapi_handwritten_drift`).
+// backend schema does not accept -- doing so will 422 every submission.
 //
 // Time fields are HH:MM strings (regex-validated server-side). Age fields
 // are MONTHS (0-60 is the practical band). `max_children` is bounded

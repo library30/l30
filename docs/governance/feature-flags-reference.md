@@ -521,4 +521,4 @@ backend/app/models/organization_features.py
 
 Class `OrganizationFeatures` is the source of truth. If you find a flag there that's not on this page, please update this doc — short rows are better than missing rows.
 
-For the eight standard touchpoints required when adding a NEW flag (model, schemas, service, guard, alembic, context, admin UI, setup wizard), see the engineering memory note `feedback_l30_feature_flag_add_checklist` or ask a developer.
+When adding a flag, check the model, schemas, service, guard, migration, frontend context, admin controls and setup wizard. Verify the saved value after applying each preset.

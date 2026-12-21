@@ -229,7 +229,7 @@ describe('BannedBooksPage E2 CTA wiring', () => {
     // getPublicChallenges({query}) -- the shape TransparencyLog (which now
     // renders the story list, see BannedBooksPage.tsx) calls it with --
     // resolves the paginated BookChallengePublicListResponse, not a bare
-    // array. See [[project_l30_walkthrough_fixes... TransparencyLog extraction]].
+    // array.
     //
     // TransparencyLog.tsx:256-259 renders this Link when catalog_item_id is
     // non-null (`to={`/catalog/${challenge.catalog_item_id}`}`).

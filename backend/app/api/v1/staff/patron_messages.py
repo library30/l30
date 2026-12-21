@@ -209,8 +209,7 @@ async def bulk_send_patron_message(
 
     # We only read scalar columns (id/email/phone/name) per patron, so no
     # eager-load is required. If the response ever grows to include a
-    # relationship field, add selectinload here to dodge MissingGreenlet
-    # (feedback_l30_async_property_landmine).
+    # relationship field, add selectinload here to dodge MissingGreenlet.
     rows = await db.execute(select(User).where(User.id.in_(ordered_ids)))
     patrons_by_id = {p.id: p for p in rows.scalars().all()}
 

@@ -13,7 +13,7 @@ Covers:
 
 Auth pattern: staff_client fixture overrides get_current_user with a
 STAFF user. Real-login JWT path requires Redis for token revocation
-(feedback_l30_test_auth_token_revocation) and is not exercised here.
+and is not exercised here.
 """
 from datetime import datetime, timedelta, timezone
 

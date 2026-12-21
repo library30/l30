@@ -149,12 +149,12 @@ bundle-stats.html
 # Refactor backups (never commit)
 *.bak
 
-# Internal Claude tooling - not for public repo
+# Local development settings
 .claude/
 CLAUDE.md
 MEMORY.md
 
-# Internal Claude plans/specs/reports - not for public repo
+# Local planning documents
 docs/superpowers/
 
 # Local dev scratch: remote pytest runner for messy-import harness (contains DB creds, never commit)

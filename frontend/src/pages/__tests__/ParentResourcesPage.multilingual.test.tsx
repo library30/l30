@@ -7,7 +7,7 @@
  *
  * Test setup notes:
  *  - L30 vitest setup does not preload i18n
- *    (feedback_l30_vitest_i18n_no_preload). We mock `useTranslation` and
+ *    by default. We mock `useTranslation` and
  *    `useLanguage` to echo keys + return a stable UI language so we can
  *    assert on key paths instead of translated strings.
  *  - `getResourceGuide` is mocked to return a deterministic shape; we

@@ -171,7 +171,7 @@ Database is exposed on host port 5434 (not 5432) for direct access without confl
 
 ## CI/CD
 
-20 GitHub Actions workflows in .github/workflows/:
+See the [GitHub Actions workflows](.github/workflows/) for triggers and job definitions.
 
 | Workflow | Purpose |
 |----------|---------|
@@ -190,10 +190,10 @@ Database is exposed on host port 5434 (not 5432) for direct access without confl
 | perf-benchmarks.yml | Performance benchmarks |
 | public-pages-tests.yml | Public page rendering |
 | test-405-errors.yml | Method-not-allowed validation |
-| drift-check.yml | Configuration drift detection |
+| drift-check.yml | Schema drift detection |
 | release.yml | Release management |
-| claude-code-review.yml | AI-assisted code review |
-| claude.yml | Claude integration |
+| dist-smoke.yml | Distribution install checks |
+| off-button-contract.yml | Feature isolation and patron data export checks |
 
 ## Key Design Decisions
 

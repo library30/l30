@@ -189,8 +189,7 @@ async def create_stub_lesson(
     content body empty) get swept nightly after 24h by
     ``app.services.lesson_sweep_service`` -- the sweep emails the course's
     ``created_by_id`` admin first (when not NULL) and defers entirely if
-    the daily email cap can't cover the notification batch (per
-    ``feedback_l30_email_safeguard_cap_masks_failure``).
+    the daily email cap can't cover the notification batch.
     """
     module = await db.get(Module, module_id)
     if not module:

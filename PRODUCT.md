@@ -1,25 +1,29 @@
-# Product
+# Library30
 
 ## Register
 
 product
 
-## Users
-Patrons of all ages (from children to seniors) and library staff (librarians, directors, and administrators). Patrons use the system for discovery and account management, while staff use it for high-velocity circulation and complex administration.
+## Who uses it
 
-## Product Purpose
-L30 is an open-source Integrated Library System (ILS) designed to replace fragmented legacy library software with a unified, modern, and accessible digital hub. It serves as the operating system for a physical and digital library community.
+A patron may have a few minutes on a shared computer to find a book, check a due date or sign up for an event. A parent may be using a phone with one hand. At a busy desk, one person may be checking out books, answering questions and helping a child get a library card.
 
-## Brand Personality
-Comfortable, Reliable, Quiet, and Background. It should feel like a trusted, familiar tool that is always working correctly without demanding constant attention.
+The library chooses which tools it offers. A small school library may need only the catalog and circulation. A public library may also lend equipment, take room reservations and run reading programs.
 
-## Anti-references
-Cluttered 2000s catalog interfaces, overly aggressive 'SaaS-cream' startup aesthetics, and cold, impersonal government portals.
+## What a good day looks like
 
-## Design Principles
-1. **Accessibility First**: Deep neurodivergent and physical accessibility is the core identity, not an after-thought. 
-2. **Invisible Utility**: The interface should feel like 'wearing a glove'—a natural, ergonomic extension of the user's intent that 'hums in the background.'
-3. **Sensory Comfort**: Utilizing the warm 'Earth' palette and purposeful, exponential motion to create a calm, reliable sensory environment.
+- **At the desk**, staff can scan the next book without reaching for a mouse. They can see the title and due date even with sound off.
+- **In the catalog**, a reader can tell which branch has a copy, whether it is available and what to do next.
+- **During setup**, staff can see which choices came from a preset and which they changed. If a setting fails to save, explain what happened and keep the work they already did.
 
-## Accessibility & Inclusion
-Full WCAG 2.1 AA compliance as a baseline, with specific focus on neuro-inclusive features like quiet modes, focus modes, and high-contrast/dyslexia-friendly overlays.
+## Voice and appearance
+
+Use the words people hear at the desk. Say “No copies are available at this branch” and offer a useful next step, such as checking another branch. Reserve technical terms for staff who need them.
+
+Keep the layout predictable. Use the library’s colors and name, clear headings and space between unrelated tasks. Show common actions first. Leave room for a reader to pause and come back without losing their place.
+
+## Accessibility goals
+
+Aim for WCAG 2.1 AA in the default view. Check the whole task with a keyboard, a screen reader and enlarged text. Verify that focus stays visible, that errors identify the field to correct and that color or sound never carries the only cue.
+
+Quiet mode, focus mode and display preferences let readers choose how much they see and hear. Test those settings separately and document which workflows were checked before making a compliance claim.

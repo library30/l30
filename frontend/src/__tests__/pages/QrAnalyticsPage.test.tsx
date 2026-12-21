@@ -8,7 +8,6 @@ import { render, screen, waitFor } from '../utils/test-utils'
 
 // Per-file AuthContext override -- the global setup.ts mock isn't a vi.fn(),
 // so authenticated/role-gated route tests need this pattern.
-// (memory: feedback_l30_authcontext_global_mock_override)
 const mockUser = {
   id: 1,
   first_name: 'Test',

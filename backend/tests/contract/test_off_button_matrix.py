@@ -81,7 +81,7 @@ async def _fresh_redis_client_per_test():
 async def _disable_flag(db, admin, flag_key: str) -> None:
     """Disable exactly one flag via the canonical service path (not a
     direct DB write) so cache invalidation behaves like it would in
-    production -- see feedback_l30_feature_flag_add_checklist."""
+    production."""
     await OrganizationFeaturesService.update_features(
         db,
         {flag_key: False, "reason": "off-button contract test"},

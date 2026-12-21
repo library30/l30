@@ -340,8 +340,7 @@ networks:
   # the same key, and any `compose up` against prod.yml alone reconciles
   # containers onto an orphan `l30_network` — detaching them from the
   # canonical `l30_l30_network` that nginx routes through. This was the
-  # cause of repeated /api 502 incidents through May 2026. See
-  # feedback_l30_compose_network.md.
+  # cause of repeated /api 502 incidents through May 2026.
   l30_network:
     driver: bridge
     driver_opts:
