@@ -10,7 +10,6 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 import { searchPatrons, getPatronCheckouts, type Patron } from '../api/staff-api/patrons';
 import { staffCheckoutItem, staffCheckinItem } from '../api/staff-api/circulation';
-import { getPatronFineHistory } from '../api/staff-api/fines';
 import { useTranslation} from '@/i18n'
 import { AdminShell } from '../components/shells/AdminShell'
 
@@ -150,11 +149,8 @@ export const StreamlinedCheckoutPage: React.FC = () => {
 
       // Get patron details including fines
       const checkouts = await getPatronCheckouts(token, patron.id);
-      const fineHistory = await getPatronFineHistory(token, patron.id);
-
-      const totalUnpaidFines = fineHistory.fines
-        .filter((f) => f.status === 'unpaid')
-        .reduce((sum, f) => sum + (parseFloat(String(f.amount)) - parseFloat(String(f.amount_paid))), 0);
+      // Patron search includes the outstanding balance even when financial reports are off.
+      const totalUnpaidFines = Number(patron.fines_balance ?? 0);
 
       playSound('success');
       setPatronInfo({
@@ -228,10 +224,8 @@ export const StreamlinedCheckoutPage: React.FC = () => {
       }
 
       const checkouts = await getPatronCheckouts(token, patron.id);
-      const fineHistory = await getPatronFineHistory(token, patron.id);
-      const totalUnpaidFines = fineHistory.fines
-        .filter((f) => f.status === 'unpaid')
-        .reduce((sum, f) => sum + (parseFloat(String(f.amount)) - parseFloat(String(f.amount_paid))), 0);
+      // Patron search includes the outstanding balance even when financial reports are off.
+      const totalUnpaidFines = Number(patron.fines_balance ?? 0);
 
       playSound('success');
       setPatronInfo({
