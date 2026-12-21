@@ -26,6 +26,10 @@ jobs:
     name: Backend smoke tests
     runs-on: ubuntu-latest
     services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
       postgres:
         image: pgvector/pgvector:pg16
         env:
@@ -79,6 +83,16 @@ jobs:
         # Several modules default to hardcoded /app paths (uploads, branding,
         # cover cache); the runner user can't create them at request time.
         run: sudo mkdir -p /app/uploads && sudo chown -R "$USER" /app
+      - name: Check wizard defaults and persisted feature choices
+        working-directory: backend
+        env:
+          REDIS_URL: redis://localhost:6379/0
+          DATABASE_URL: postgresql+asyncpg://l30:l30@localhost:5432/l30_test
+          SECRET_KEY: test-secret-key-ci-only
+          PII_ENCRYPTION_ENABLED: 'false'
+        run: |
+          python -m scripts.export_setup_presets --check
+          python -m pytest app/tests/test_setup_features.py -q
       - name: Run smoke suite
         working-directory: backend
         env:
