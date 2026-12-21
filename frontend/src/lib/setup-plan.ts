@@ -46,15 +46,7 @@ const limits: Partial<Record<keyof PlanBranding, number>> = {
   address_line2: 255, phone: 20, hero_title: 500, hero_subtitle: 500,
 }
 
-export function parsePlan(text: string): ParseResult {
-  let raw: unknown
-  try { raw = JSON.parse(text) } catch { return { ok: false, reason: 'This file is not valid JSON.' } }
-  if (!isRecord(raw)) return { ok: false, reason: 'This file is not a plan.' }
-  if (raw.plan_version !== PLAN_VERSION) {
-    return { ok: false, reason: `Unsupported plan_version. Expected v${PLAN_VERSION}.` }
-  }
-  if (typeof raw.generated_at !== 'string') return invalid('generated_at')
-  const { branding, features, ai_prefs: ai, ils } = raw
+function checkBranding(branding: unknown): ParseResult | null {
   if (!isRecord(branding)) return invalid('branding')
   for (const field of ['library_name', 'library_short_name', 'contact_email', 'phone', 'address_line1',
     'address_line2', 'primary_color', 'accent_color', 'hero_title', 'hero_subtitle', 'tagline'] as const) {
@@ -70,6 +62,20 @@ export function parsePlan(text: string): ParseResult {
       return invalid(`branding.${field}`)
     }
   }
+  return null
+}
+
+export function parsePlan(text: string): ParseResult {
+  let raw: unknown
+  try { raw = JSON.parse(text) } catch { return { ok: false, reason: 'This file is not valid JSON.' } }
+  if (!isRecord(raw)) return { ok: false, reason: 'This file is not a plan.' }
+  if (raw.plan_version !== PLAN_VERSION) {
+    return { ok: false, reason: `Unsupported plan_version. Expected v${PLAN_VERSION}.` }
+  }
+  if (typeof raw.generated_at !== 'string') return invalid('generated_at')
+  const { branding, features, ai_prefs: ai, ils } = raw
+  const brandingError = checkBranding(branding)
+  if (brandingError) return brandingError
 
   if (!isRecord(features)) return invalid('features')
   if (typeof features.preset !== 'string' || !Object.prototype.hasOwnProperty.call(presets, features.preset)) return invalid('features.preset')
