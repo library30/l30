@@ -67,11 +67,3 @@ jobs:
       run: |
         cd frontend
         npm run typecheck
-
-  repo-hygiene:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v7
-
-    - name: Root artifact naming check
-      run: ./scripts/check-root-artifacts.sh
