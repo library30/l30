@@ -76,6 +76,7 @@ from .ebook_checkout_log import EbookCheckoutLog
 from .ebook_curation import EbookFeatured, EbookCollection, EbookCollectionItem, CollectionStatus
 from .weeding import WeedingCandidate, WeedingRule
 from .lifecycle import ItemLifecycleEvent
+from .nudge import Nudge, PatronNudgeState
 from .program import Program, ProgramRegistration, LibraryProgramType, ProgramAudience, ProgramStatus, ProgramRegistrationStatus
 from .multi_branch import Branch, BranchType, BranchStatus
 from .outreach import (
@@ -1494,6 +1495,7 @@ __all__ = [
     'ILLRequestStatus', 'ILLRequestType', 'PartnerLibraryStatus',
     'ShippingMethod', 'ILLCostCategory',
     # System Status Monitoring
+    'Nudge', 'PatronNudgeState',
     'SystemStatusLog', 'SystemHealthMetrics', 'SystemStatus', 'IssueComponent',
     'StaffNotificationType', 'PaperBackupType', 'StaffStatusNotification',
     'PaperBackupProcedure', 'OfflineModeSession', 'AutoSaveEntry',
