@@ -19,8 +19,7 @@ Schema-only, additive, prod-safe:
   * level_taught NOT NULL with server_default '1' — keeps existing data
     migrations / admin scripts simple (no need to know the level upfront).
   * Both FKs are ON DELETE CASCADE — `CourseSkill` rows have no independent
-    meaning without their parent course or skill (true composite per
-    CLAUDE.md).
+    meaning without their parent course or skill.
 
 No data backfill: the table is empty by default; admins populate via a
 future admin UI / management script. The frontend tolerates an empty

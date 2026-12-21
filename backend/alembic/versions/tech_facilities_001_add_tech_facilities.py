@@ -10,7 +10,7 @@ L30 init_db.py auto-creates tables from SQLAlchemy models at backend
 startup, so on a deployed Postgres instance the tech_facilities table (and
 its enum type) may already exist before this migration runs. Apply this
 migration on a fresh DB, or `alembic stamp` it if init_db already created
-the table. See [[feedback_l30_init_db_vs_alembic_new_table]].
+the table.
 
 Revision ID: tech_facilities_001
 Revises: events_sensory_fields_001

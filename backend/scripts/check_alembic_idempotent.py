@@ -3,28 +3,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Lint check: alembic migrations must not use ``op.create_table`` or ``op.rename_table``.
 
-L30's ``init_db.py`` (via ``scripts/init_schema_async_raw_sql.py``) auto-creates
-new tables from SQLAlchemy models at backend startup. If a new alembic migration
-then calls ``op.create_table(...)``, that fails with::
-
-    DuplicateTableError: relation "..." already exists
-
-The same trap applies to ``op.rename_table(old, new)``: init_db has already
-pre-created the *destination* table from the renamed SQLAlchemy model, so the
-rename collides with the pre-existing target.
-
-The fix is to use raw SQL instead. For new tables::
+At backend startup, ``init_db.py`` can create tables from SQLAlchemy models
+before Alembic runs. For new tables, guard against duplicate creation::
 
     op.execute("CREATE TABLE IF NOT EXISTS ... (...)")
 
-For renames::
+For a rename, startup may have already created the destination table from
+the updated model. If both tables exist, pause the migration. Review the
+rows in both tables, check dependencies and agree on a recovery plan before
+proceeding. Even an empty table can have dependencies. Never drop the
+destination automatically. This checker reads Python source only. Operators
+must inspect the database before choosing how to reconcile the tables.
 
-    op.execute('DROP TABLE IF EXISTS "<new>"')  # remove init_db's pre-created target
-    op.execute('ALTER TABLE "<old>" RENAME TO "<new>"')
-
-Historical migrations that already shipped and ran against existing installs
-are grandfathered via :data:`ALLOWLISTED_REVISIONS`; rewriting them buys nothing
-because their tables already exist on every running install.
+Historical revisions listed in :data:`ALLOWLISTED_REVISIONS` are exempt.
 
 Exit codes:
   0 — all checks pass
@@ -207,11 +198,8 @@ def _default_versions_dir() -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Flag alembic migrations using op.create_table() or "
-            "op.rename_table() — use op.execute(\"CREATE TABLE IF NOT "
-            "EXISTS ...\") / op.execute(\"DROP TABLE IF EXISTS ...; "
-            "ALTER TABLE ... RENAME TO ...\") instead so the migration is "
-            "idempotent against init_db.py auto-creation."
+            "Flag op.create_table() and op.rename_table() in new migrations. "
+            "See backend/scripts/check_alembic_idempotent.py for startup and rename guidance."
         )
     )
     parser.add_argument(
@@ -237,11 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         "FAIL: op.create_table() and op.rename_table() are not allowed in new migrations.\n"
         "      For new tables, use op.execute(\"CREATE TABLE IF NOT EXISTS ...\").\n"
-        "      For renames, use:\n"
-        "          op.execute('DROP TABLE IF EXISTS \"<new>\"')\n"
-        "          op.execute('ALTER TABLE \"<old>\" RENAME TO \"<new>\"')\n"
-        "      Both patterns are idempotent against init_db.py, which auto-creates\n"
-        "      tables from SQLAlchemy models at backend startup.\n"
+        "      For renames, startup may have created the destination table.\n"
+        "      If both tables exist, stop and review them before proceeding.\n"
         "      See backend/scripts/check_alembic_idempotent.py.\n"
     )
     for path, lineno, revision, op_name in violations:

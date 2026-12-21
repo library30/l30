@@ -10,7 +10,7 @@ Create Date: 2026-05-23 14:34:56.768885+00:00
 # instead of op.create_table(). L30's init_db.py auto-creates tables from
 # SQLAlchemy models at backend startup, so by the time alembic runs the
 # table may already exist and op.create_table() raises DuplicateTableError.
-# See [[feedback_l30_init_db_vs_alembic_new_table]].
+# See backend/scripts/check_alembic_idempotent.py.
 from typing import Sequence, Union
 
 from alembic import op

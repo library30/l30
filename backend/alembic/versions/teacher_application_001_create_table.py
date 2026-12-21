@@ -44,7 +44,7 @@ def upgrade():
 
     # 2. teacher_applications table. init_db.py via ORM metadata.create_all
     #    may have already created it on container startup, so IF NOT EXISTS
-    #    is required (see feedback_l30_init_db_vs_alembic_new_table).
+    #    is required.
     op.execute(
         """
         CREATE TABLE IF NOT EXISTS teacher_applications (

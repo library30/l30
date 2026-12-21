@@ -14,7 +14,7 @@ plus a "selection assistant" admin report driven by this data.
 
 Two pgsql enum types are created (``demand_signal_type``,
 ``demand_signal_resolution``); both values are lowercase per L30
-convention (see ``feedback_l30_enum_case``).
+convention.
 
 Idempotent because L30 ``init_db.py`` auto-creates tables from
 SQLAlchemy models at backend startup -- by the time alembic runs the

@@ -14,7 +14,7 @@ to users, SET NULL on delete, tz-aware timestamp.
 
 Idempotent: every ADD COLUMN uses IF NOT EXISTS because init_db.py at
 container startup auto-creates from SQLAlchemy model metadata BEFORE
-alembic runs (feedback_l30_init_db_vs_alembic_new_table).
+alembic runs.
 """
 from alembic import op
 

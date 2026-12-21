@@ -18,8 +18,7 @@ Create Date: 2026-06-07 20:01:30.125243+00:00
 #   op.execute('DROP TABLE IF EXISTS "<new>"')
 #   op.execute('ALTER TABLE "<old>" RENAME TO "<new>"')
 #
-# See backend/scripts/check_alembic_idempotent.py and
-# [[feedback_l30_init_db_vs_alembic_new_table]].
+# See backend/scripts/check_alembic_idempotent.py.
 from typing import Sequence, Union
 
 from alembic import op

@@ -8,7 +8,7 @@ Adds the staff_shelves table used by the /discover chip row and
 /catalog?shelf=<slug> view. Seeds 7 initial readers'-advisory shelves.
 
 Uses CREATE TABLE IF NOT EXISTS so init_db.py auto-create at startup does
-not collide with alembic (see feedback_l30_init_db_vs_alembic_new_table).
+not collide with alembic.
 
 Items seeded by id reflect the live catalog at 2026-05-20 (n=156 cataloged).
 Empty item_ids on adult-learners, new-parents and spanish-language-picks

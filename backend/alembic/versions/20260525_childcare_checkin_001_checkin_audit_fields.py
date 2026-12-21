@@ -17,9 +17,8 @@ staff-facing roster surface can record:
   * who flagged them as a no-show (``no_show_flagged_by_staff_id``,
     ``no_show_flagged_at``) plus a free-text reason.
 
-All columns nullable + idempotent so init_db.py's create_all and a
-later alembic upgrade don't fight each other (see L30 init_db vs
-alembic pattern in memory feedback_l30_init_db_vs_alembic_new_table).
+The new columns are nullable. Alembic skips columns that init_db.py
+already created at startup.
 
 FKs use ON DELETE SET NULL so a user account being deleted doesn't
 cascade-wipe historical childcare audit rows.

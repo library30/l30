@@ -13,8 +13,7 @@ unique on (user_id, post_id), with ON DELETE CASCADE on both FKs.
 L30 init_db.py auto-creates tables from SQLAlchemy models at backend
 startup, so CREATE TABLE / CREATE INDEX are wrapped in IF NOT EXISTS
 to stay idempotent across rebuilds (see
-backend/scripts/check_alembic_idempotent.py and
-[[feedback_l30_init_db_vs_alembic_new_table]]).
+backend/scripts/check_alembic_idempotent.py).
 """
 from typing import Sequence, Union
 

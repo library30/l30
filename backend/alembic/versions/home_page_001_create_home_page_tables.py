@@ -18,7 +18,7 @@ branch_labels = None
 depends_on = None
 
 
-# Lowercase enum values per [[feedback_l30_enum_case]].
+# Use lowercase enum values to match the database.
 HOME_SHELF_QUERY_KINDS = (
     "new_arrivals",
     "staff_picks",

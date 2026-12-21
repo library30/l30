@@ -21,8 +21,7 @@ Idempotent: every step uses ``IF [NOT] EXISTS`` because L30's
 ``init_db.py`` auto-creates tables from SQLAlchemy models at backend
 startup, so by the time alembic runs the table may already exist and
 plain ``op.create_table()`` raises DuplicateTableError. See
-``backend/scripts/check_alembic_idempotent.py`` and the
-``feedback_l30_init_db_vs_alembic_new_table`` memory note.
+``backend/scripts/check_alembic_idempotent.py``.
 """
 from typing import Sequence, Union
 

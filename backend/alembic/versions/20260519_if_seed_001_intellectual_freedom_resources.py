@@ -12,8 +12,7 @@ renders meaningful "Learn About Intellectual Freedom" cards out of the
 box. Idempotent: each INSERT guarded by NOT EXISTS on ``url`` so re-run
 is safe, and we don't add a unique index (schema-stable, low risk).
 
-See ``feedback_l30_init_db_vs_alembic_new_table`` -- the table is
-created by SQLAlchemy at startup; this migration only INSERTs rows.
+SQLAlchemy creates the table at startup. This migration only inserts rows.
 """
 from typing import Sequence, Union
 

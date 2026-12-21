@@ -15,15 +15,13 @@ Adds:
     index on (group_id, status).
 
 down_revision is pinned to patron_category_001 — the most recent main-branch
-head at the time of this PR. Per feedback_l30_alembic_multi_head_deploy, L30
-routinely runs main with multiple alembic heads; we pick one and let the
-existing mergepoint workflow handle the rest. Branch labels are not used.
+head at the time of this PR. A separate merge revision joins the other
+Alembic heads. Branch labels are not used.
 
 L30 init_db.py creates SQLAlchemy-defined tables at backend startup, so
 CREATE TABLE / CREATE INDEX / ALTER TABLE ADD COLUMN are all wrapped in IF
 NOT EXISTS where supported. ADD COLUMN IF NOT EXISTS keeps the migration
-idempotent across rebuilds (see backend/scripts/check_alembic_idempotent.py
-and feedback_l30_init_db_vs_alembic_new_table).
+idempotent across rebuilds (see backend/scripts/check_alembic_idempotent.py).
 """
 from typing import Sequence, Union
 
