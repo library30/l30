@@ -27,14 +27,18 @@ const plan = {
   ils: { source_system: 'koha' as const, field_mapping: {}, options: { migrate_patrons: true, migrate_catalog: true, migrate_checkouts: false, migrate_fines: false } },
 }
 
-it('preserves the current form when a plan has an unsupported override', async () => {
+it.each([
+  ['features.overrides.typo', { features: { ...plan.features, overrides: { typo: true } } }],
+  ['branding.phone', { branding: { ...plan.branding, phone: '1'.repeat(21) } }],
+  ['branding.address_line1', { branding: { ...plan.branding, address_line1: 'x'.repeat(101) } }],
+] as const)('preserves the current form when %s is invalid', async (field, patch) => {
   render(<SetupWizardPage />)
   const name = screen.getByLabelText(/Library name/i)
   await userEvent.type(name, 'West')
   const file = new File([], 'plan.json', { type: 'application/json' })
-  file.text = async () => JSON.stringify({ ...plan, features: { ...plan.features, overrides: { typo: true } } })
+  file.text = async () => JSON.stringify({ ...plan, ...patch })
   await userEvent.upload(screen.getByTestId('plan-import'), file)
-  expect(await screen.findByRole('alert')).toHaveTextContent('features.overrides.typo')
+  expect(await screen.findByRole('alert')).toHaveTextContent(field)
   expect(name).toHaveValue('West')
 })
 

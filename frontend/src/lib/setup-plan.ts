@@ -35,6 +35,12 @@ function invalid(field: string): ParseResult {
   return { ok: false, reason: `Check the plan field ${field}. Its value is missing or invalid.` }
 }
 
+// Mirror LibraryInfoCreate and BrandingCreate before changing any form fields.
+const limits: Partial<Record<keyof PlanBranding, number>> = {
+  library_name: 255, library_short_name: 20, address_line1: 100,
+  address_line2: 255, phone: 20, hero_title: 500, hero_subtitle: 500,
+}
+
 export function parsePlan(text: string): ParseResult {
   let raw: unknown
   try { raw = JSON.parse(text) } catch { return { ok: false, reason: 'This file is not valid JSON.' } }
@@ -46,8 +52,12 @@ export function parsePlan(text: string): ParseResult {
   const { branding, features, ai_prefs: ai, ils } = raw
   if (!isRecord(branding)) return invalid('branding')
   for (const field of ['library_name', 'library_short_name', 'contact_email', 'phone', 'address_line1',
-    'address_line2', 'primary_color', 'accent_color', 'hero_title', 'hero_subtitle', 'tagline']) {
+    'address_line2', 'primary_color', 'accent_color', 'hero_title', 'hero_subtitle', 'tagline'] as const) {
     const value = branding[field]
+    const limit = limits[field]
+    if (limit && typeof value === 'string' && Array.from(value).length > limit) {
+      return { ok: false, reason: `Shorten branding.${field} to ${limit} characters or fewer.` }
+    }
     if (typeof value !== 'string' || (field.endsWith('_color') && !/^#[0-9a-f]{6}$/i.test(value))) {
       return invalid(`branding.${field}`)
     }
