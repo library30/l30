@@ -67,12 +67,15 @@ async def _ensure_tables():
     if not _tables_created:
         import app.models  # noqa: F401
         from app.core.database import Base
-        from tests.database_setup import _dedup_indexes
+        from tests.database_setup import _dedup_indexes, _ensure_enum_types
 
         # Fresh PostgreSQL test databases reject duplicate CREATE INDEX
         # statements from columns declared with both index=True and Index().
         _dedup_indexes(Base)
         async with _get_engine().begin() as conn:
+            # SQLAlchemy 2.1 respects create_type=False on generic enums.
+            # Fresh test databases need the types normally provided by init_db.
+            await conn.run_sync(lambda sync_conn: _ensure_enum_types(Base, sync_conn))
             await conn.run_sync(Base.metadata.create_all)
         _tables_created = True
 
