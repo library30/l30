@@ -1,3 +1,5 @@
+import { presets } from './setup-presets.json'
+
 export const PLAN_VERSION = 1
 
 export interface PlanBranding {
@@ -25,12 +27,54 @@ export type ParseResult =
   | { ok: true; plan: SetupPlan }
   | { ok: false; reason: string }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function invalid(field: string): ParseResult {
+  return { ok: false, reason: `Check the plan field ${field}. Its value is missing or invalid.` }
+}
+
 export function parsePlan(text: string): ParseResult {
-  let raw: any
+  let raw: unknown
   try { raw = JSON.parse(text) } catch { return { ok: false, reason: 'This file is not valid JSON.' } }
-  if (typeof raw !== 'object' || raw === null) return { ok: false, reason: 'This file is not a plan.' }
+  if (!isRecord(raw)) return { ok: false, reason: 'This file is not a plan.' }
   if (raw.plan_version !== PLAN_VERSION) {
-    return { ok: false, reason: `This plan was made with a different version (v${raw.plan_version}). Expected v${PLAN_VERSION}.` }
+    return { ok: false, reason: `Unsupported plan_version. Expected v${PLAN_VERSION}.` }
   }
-  return { ok: true, plan: raw as SetupPlan }
+  if (typeof raw.generated_at !== 'string') return invalid('generated_at')
+  const { branding, features, ai_prefs: ai, ils } = raw
+  if (!isRecord(branding)) return invalid('branding')
+  for (const field of ['library_name', 'library_short_name', 'contact_email', 'phone', 'address_line1',
+    'address_line2', 'primary_color', 'accent_color', 'hero_title', 'hero_subtitle', 'tagline']) {
+    const value = branding[field]
+    if (typeof value !== 'string' || (field.endsWith('_color') && !/^#[0-9a-f]{6}$/i.test(value))) {
+      return invalid(`branding.${field}`)
+    }
+  }
+
+  if (!isRecord(features)) return invalid('features')
+  if (typeof features.preset !== 'string' || !Object.prototype.hasOwnProperty.call(presets, features.preset)) return invalid('features.preset')
+  if (!isRecord(features.overrides)) return invalid('features.overrides')
+  for (const [key, value] of Object.entries(features.overrides)) {
+    if (!Object.prototype.hasOwnProperty.call(presets.full, key) || typeof value !== 'boolean') return invalid(`features.overrides.${key}`)
+  }
+
+  if (!isRecord(ai)) return invalid('ai_prefs')
+  if (typeof ai.model !== 'string' || !ai.model.trim() || ai.model.length > 100) return invalid('ai_prefs.model')
+  if (typeof ai.temperature !== 'number' || ai.temperature < 0 || ai.temperature > 2) return invalid('ai_prefs.temperature')
+  if (typeof ai.system_prompt !== 'string' || ai.system_prompt.length > 8000) return invalid('ai_prefs.system_prompt')
+  if (!isRecord(ai.guardrails)) return invalid('ai_prefs.guardrails')
+
+  if (!isRecord(ils)) return invalid('ils')
+  if (typeof ils.source_system !== 'string' || !['sirsi', 'koha', 'csv'].includes(ils.source_system)) return invalid('ils.source_system')
+  if (!isRecord(ils.field_mapping)) return invalid('ils.field_mapping')
+  for (const [key, target] of Object.entries(ils.field_mapping)) {
+    if (typeof target !== 'string') return invalid(`ils.field_mapping.${key}`)
+  }
+  if (!isRecord(ils.options)) return invalid('ils.options')
+  for (const key of ['migrate_patrons', 'migrate_catalog', 'migrate_checkouts', 'migrate_fines']) {
+    if (typeof ils.options[key] !== 'boolean') return invalid(`ils.options.${key}`)
+  }
+  return { ok: true, plan: raw as unknown as SetupPlan }
 }

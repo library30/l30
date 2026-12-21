@@ -1,9 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
+import { presets } from '@/lib/setup-presets.json'
+
 const calls: any[] = []
 vi.mock('@/lib/api-client', () => ({
   fetchApi: vi.fn(async (path: string, opts?: any) => {
     calls.push({ path, opts })
+    if (path === '/setup/features') return presets.small_library
     // /setup/admin returns the founding admin's access token
     return path === '/setup/admin' ? { access_token: 'founding-admin-token' } : {}
   }),
@@ -65,4 +68,29 @@ it('resumes without creating another administrator', async () => {
   await buildSubmitSequence(config, aiPrefs, fetchApi, 'existing-session')
   expect(calls[0].path).toBe('/setup/library-info')
   expect(calls.every(c => c.opts.token === 'existing-session')).toBe(true)
+})
+
+it.each([undefined, {}, { ...presets.small_library, events_enabled: false }, { ...presets.small_library, events_enabled: 'true' }])(
+  'stops on unconfirmed Events (case %#) and retries with one founder', async response => {
+    const { fetchApi } = await import('@/lib/api-client')
+    calls.length = 0
+    const remember = vi.fn()
+    vi.mocked(fetchApi).mockResolvedValueOnce({ access_token: 'founder' })
+      .mockResolvedValueOnce({}).mockResolvedValueOnce({}).mockResolvedValueOnce(response)
+    await expect(buildSubmitSequence(config, aiPrefs, fetchApi, undefined, remember)).rejects.toThrow(/saved.*Events/i)
+    expect(calls).toHaveLength(0)
+    expect(remember).toHaveBeenCalledWith('founder')
+    await buildSubmitSequence(config, aiPrefs, fetchApi, remember.mock.calls[0]?.[0], remember)
+    expect(remember).toHaveBeenCalledTimes(1)
+    expect(calls.every(c => c.opts.token === 'founder')).toBe(true)
+    expect(calls[calls.length - 1].path).toBe('/setup/complete')
+  },
+)
+
+it('names a saved room mismatch when all other switches match', async () => {
+  const { fetchApi } = await import('@/lib/api-client')
+  const choice = { ...config, feature_overrides: { meeting_rooms_enabled: true } }
+  await expect(buildSubmitSequence(choice, aiPrefs, fetchApi, 'founder')).rejects.toThrow(
+    /Meeting Rooms \(reviewed on, saved value off\)/,
+  )
 })

@@ -4,6 +4,8 @@
  */
 import { useState, useCallback, useMemo } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import { FEATURE_GROUPS, activeFeaturesFor } from '@/lib/setup-features'
+import FeatureOverrides from './FeatureOverrides'
 import PageContainer from '@/components/layout/PageContainer'
 
 interface SetupConfig {
@@ -34,127 +36,11 @@ interface Props {
   embedded?: boolean
 }
 
-interface FeatureItem {
-  key: string
-  label: string
-}
-
-interface FeatureGroup {
-  label: string
-  features: FeatureItem[]
-}
-
-const FEATURE_GROUPS: FeatureGroup[] = [
-  {
-    label: 'Core',
-    features: [
-      { key: 'events_enabled', label: 'Events' },
-      { key: 'meeting_rooms_enabled', label: 'Meeting Rooms' },
-      { key: 'printing_enabled', label: 'Printing & Scanning' },
-      { key: 'sip2_rfid_enabled', label: 'Self-Checkout (SIP2)' },
-    ],
-  },
-  {
-    label: 'Programs',
-    features: [
-      { key: 'reading_programs_enabled', label: 'Reading Programs' },
-      { key: 'reading_programs_booklist_enabled', label: 'Reading Programs: Booklist' },
-      { key: 'reading_programs_paper_log_enabled', label: 'Reading Programs: Paper Log' },
-      { key: 'book_clubs_enabled', label: 'Book Clubs' },
-      { key: 'book_club_history_enabled', label: 'Book Club Discussion Archive' },
-      { key: 'storytime_enabled', label: 'Storytime' },
-      { key: 'learning_platform_enabled', label: 'Learning Platform' },
-      { key: 'for_teachers_enabled', label: 'For Teachers Portal' },
-    ],
-  },
-  {
-    label: 'Digital',
-    features: [
-      { key: 'digital_access_enabled', label: 'Digital Resources' },
-      { key: 'free_ebooks_enabled', label: 'Free Ebooks' },
-      { key: 'ai_tools_enabled', label: 'AI Tools' },
-      { key: 'streaming_enabled', label: 'Streaming' },
-    ],
-  },
-  {
-    label: 'Community',
-    features: [
-      { key: 'makerspace_enabled', label: 'Makerspace' },
-      { key: 'genealogy_enabled', label: 'Genealogy' },
-      { key: 'legal_services_enabled', label: 'Legal Services' },
-      { key: 'volunteers_enabled', label: 'Volunteers' },
-      { key: 'home_delivery_enabled', label: 'Home Delivery' },
-    ],
-  },
-  {
-    label: 'Staff Tools',
-    features: [
-      { key: 'staff_scheduling_enabled', label: 'Staff Scheduling' },
-      { key: 'training_modules_enabled', label: 'Training' },
-      { key: 'collection_management_enabled', label: 'Collection Management' },
-      { key: 'board_features_enabled', label: 'Board Features' },
-    ],
-  },
-]
-
-const ALWAYS_ON = [
-  'email_notifications_enabled',
-  'notifications_enabled',
-  'processing_queue_enabled',
-  'patron_portal_enabled',
-]
-
-const PRESETS: Record<string, string[]> = {
-  barebones: [
-    'events_enabled',
-    ...ALWAYS_ON,
-  ],
-  small_library: [
-    'events_enabled',
-    'meeting_rooms_enabled',
-    'reading_programs_enabled',
-    'book_clubs_enabled',
-    'digital_access_enabled',
-    'free_ebooks_enabled',
-    'makerspace_enabled',
-    'genealogy_enabled',
-    'legal_services_enabled',
-    'volunteers_enabled',
-    'learning_platform_enabled',
-    'for_teachers_enabled',
-    'storytime_enabled',
-    'collection_management_enabled',
-    'home_delivery_enabled',
-    'staff_scheduling_enabled',
-    'training_modules_enabled',
-    'board_features_enabled',
-    'printing_enabled',
-    'outreach_enabled',
-    'literacy_programs_enabled',
-    'compliance_enabled',
-    ...ALWAYS_ON,
-  ],
-  full: [
-    ...FEATURE_GROUPS.flatMap((g) => g.features.map((f) => f.key)),
-    'outreach_enabled',
-    'literacy_programs_enabled',
-    'compliance_enabled',
-    ...ALWAYS_ON,
-  ],
-}
-
-function getActiveFeatures(preset: string, overrides: Record<string, boolean>): Record<string, boolean> {
-  const base: Record<string, boolean> = {}
-  const presetKeys = (PRESETS[preset] ?? PRESETS.small_library) as string[]
-  for (const key of presetKeys) base[key] = true
-  return { ...base, ...overrides }
-}
-
 export default function SetupStepFeatures({ config, onChange, onBack, onNext, embedded }: Props): React.ReactElement {
   const [customizeOpen, setCustomizeOpen] = useState(false)
 
   const activeFeatures = useMemo(
-    () => getActiveFeatures(config.feature_preset, config.feature_overrides),
+    () => activeFeaturesFor(config.feature_preset, config.feature_overrides),
     [config.feature_preset, config.feature_overrides],
   )
 
@@ -162,15 +48,15 @@ export default function SetupStepFeatures({ config, onChange, onBack, onNext, em
 
   const selectPreset = useCallback(
     (preset: 'barebones' | 'small_library' | 'full') => {
+      if (isCustom && !window.confirm('Choosing a preset will clear all custom choices, including imported settings. Continue?')) return
       onChange({ ...config, feature_preset: preset, feature_overrides: {} })
     },
-    [config, onChange],
+    [config, onChange, isCustom],
   )
 
   const toggleFeature = useCallback(
     (key: string) => {
-      const presetKeys = (PRESETS[config.feature_preset] ?? PRESETS.small_library) as string[]
-      const presetValue = presetKeys.includes(key)
+      const presetValue = activeFeaturesFor(config.feature_preset, {})[key]
       const currentValue = config.feature_overrides[key] ?? presetValue
 
       const newOverrides = { ...config.feature_overrides }
@@ -195,8 +81,8 @@ export default function SetupStepFeatures({ config, onChange, onBack, onNext, em
   )
 
   const presetCards: { id: 'barebones' | 'small_library' | 'full'; title: string; desc: string; star?: boolean }[] = [
-    { id: 'barebones', title: 'Barebones', desc: 'Catalog, events, and notifications only.' },
-    { id: 'small_library', title: 'Small library', desc: 'Rooms, programs, digital, and makerspace on top of the basics.', star: true },
+    { id: 'barebones', title: 'Barebones', desc: 'Front desk and notifications. Events start off.' },
+    { id: 'small_library', title: 'Small library', desc: 'Adds events and collection management. Meeting rooms start off.', star: true },
     { id: 'full', title: 'Everything', desc: 'Every feature turned on.' },
   ]
 
@@ -216,7 +102,7 @@ export default function SetupStepFeatures({ config, onChange, onBack, onNext, em
       {/* Preset cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         {presetCards.map((p) => {
-          const selected = !isCustom && config.feature_preset === p.id
+          const selected = config.feature_preset === p.id
           return (
             <button
               key={p.id}
@@ -241,9 +127,7 @@ export default function SetupStepFeatures({ config, onChange, onBack, onNext, em
         })}
       </div>
 
-      {isCustom && (
-        <p className="text-sm text-lsc-rose font-medium mb-4">Custom configuration</p>
-      )}
+      <FeatureOverrides overrides={config.feature_overrides} />
 
       {/* Customize accordion */}
       <div className="bg-lsc-white dark:bg-earth-800 rounded-xl shadow-sm mb-8">
@@ -277,6 +161,7 @@ export default function SetupStepFeatures({ config, onChange, onBack, onNext, em
                       <button
                         type="button"
                         role="switch"
+                        aria-label={feature.label}
                         aria-checked={isFeatureOn(feature.key)}
                         onClick={() => toggleFeature(feature.key)}
                         className={`relative w-10 h-6 rounded-full transition-colors flex-shrink-0 ${
